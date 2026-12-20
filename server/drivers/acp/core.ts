@@ -744,7 +744,7 @@ export function createAcpDriver(support: AcpSupport): ProviderDriver<AcpConfig> 
               // tool_call_update after it.
               const itemId = (typeof u.toolCallId === "string" && u.toolCallId) ? u.toolCallId
                 : finished ? `acp-tool-unkeyed-${++unkeyedToolSeq}` : nextUnkeyedToolId(current);
-              emit({ ...base(threadId, current.turnId), type: "item.started", itemType: "tool", itemId, ...current.toolItems.start(itemId, u) });
+              emit({ ...base(threadId, current.turnId), type: "item.started", itemType: "tool", itemId, ...current.toolItems.start(itemId, u, cwd) });
               if (isOwnScreenToolName(u.title, current.ownScreen)) current.ownScreenToolIds.add(itemId); if (finished) toolEnded(itemId);
               break;
             }
@@ -752,7 +752,7 @@ export function createAcpDriver(support: AcpSupport): ProviderDriver<AcpConfig> 
               trackRunningTool(current, u); current.toolDetails.record(u);
               const itemId = (typeof u.toolCallId === "string" && u.toolCallId) ? u.toolCallId : undefined;
               if (itemId && isOwnScreenToolName(u.title, current.ownScreen)) current.ownScreenToolIds.add(itemId);
-              const updated = itemId ? current.toolItems.update(itemId, current.toolDetails.merged(u), current.endedToolIds) : null;
+              const updated = itemId ? current.toolItems.update(itemId, current.toolDetails.merged(u), current.endedToolIds, cwd, u.status) : null;
               if (updated) emit({ ...base(threadId, current.turnId), ...updated });
               if (finished) toolEnded(itemId ?? current.unkeyedToolIds.shift());
               break;
