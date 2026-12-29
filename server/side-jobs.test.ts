@@ -112,6 +112,7 @@ describe("who a job is booked to", () => {
     expect(state.booked[0].row).toMatchObject({ threadId, botId: "claude" });
     state.cappedBots.add("claude");
     await expect(check.generateText("More")).rejects.toThrow("usage cap");
+    expect(codex.calls).toHaveLength(1);
     expect(jobs.text("reply-check", "claude", { threadId })).toBeNull();
     expect(claude.calls).toHaveLength(0);
   });

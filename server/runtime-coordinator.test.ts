@@ -204,7 +204,7 @@ describe("checking an unfinished direct reply", () => {
     try {
       next.tick();
       await flush();
-      expect(next.node("root")?.status).toBe(scenario === "dispatched" ? "failed" : "completed");
+      expect(next.node("root")).toMatchObject(scenario === "dispatched" ? { status: "failed", outcome: "interrupted" } : { status: "completed" });
       expect(write).toHaveBeenCalledTimes(scenario === "dispatched" ? 1 : 2);
       expect(source.requestPending).toBe(scenario === "dispatched");
       expect(path).toHaveLength(scenario === "dispatched" ? 2 : 3);
