@@ -482,6 +482,7 @@ export class RuntimeCoordinator implements Coordinator {
 
   endTurn(id: string, result: HostTurnResult): void {
     this.ready();
+    if (this.host.replyCheck && this.store.get(id)?.evidence?.replyCheck) return;
     const cards = result.cards && result.cards.ids.length > 0 ? result.cards : undefined;
     const end: EndResult = { ok: result.ok, text: result.text, ...(result.evidence ? { evidence: result.evidence } : {}),
       ...(cards ? { needsInput: { question: cards.question, cards: cards.ids } } : {}),

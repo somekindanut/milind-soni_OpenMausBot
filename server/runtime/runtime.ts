@@ -133,9 +133,7 @@ export class Runtime {
         let stop: string | null;
         const handedOut = childrenSince(this.store, n).length > 0;
         const outward = handedOut && !n.reviewingReports ? undefined : this.outwardOf(n);
-        if (n.evidence?.replyCheck) {
-          this.settle(n, "failed", "interrupted", "The answer check was interrupted. No work was repeated.");
-        } else if (handedOut && !outward) {
+        if (handedOut && !outward) {
           if (n.reviewDeferred) { delete n.reviewingReports; delete n.reviewDeferred; }
           n.status = "waiting"; n.restart = "cut"; n.lastActivityAt = now; delete n.asks;
           this.store.update(n, { kind: "restart_reconciled", at: now, detail: "waiting: cut after handing out work" });
@@ -143,9 +141,9 @@ export class Runtime {
         } else if (outward) {
           this.store.update(n, { kind: "restart_reconciled", at: now, detail: outward.detail });
           this.settle(n, "failed", "interrupted", outward.message);
-        } else if (n.restart === "rerun") {
-          this.store.update(n, { kind: "restart_reconciled", at: now, detail: "failed: cut twice" });
-          this.settle(n, "failed", "interrupted", CUT_TWICE);
+        } else if (n.restart === "rerun" || n.evidence?.replyCheck) {
+          this.store.update(n, { kind: "restart_reconciled", at: now, detail: n.evidence?.replyCheck ? "failed: interrupted reply check" : "failed: cut twice" });
+          this.settle(n, "failed", "interrupted", n.evidence?.replyCheck ? "The answer check was interrupted. No work was repeated." : CUT_TWICE);
         } else if ((stop = this.safe("restartCut", () => this.restartCut?.(n.assignee.destination.threadId, n.startedAt)) ?? null) !== null) {
           this.store.update(n, { kind: "restart_reconciled", at: now, detail: "failed: froze for want of memory" });
           this.settle(n, "failed", "interrupted", stop);
@@ -193,7 +191,6 @@ export class Runtime {
     if (this.pendingSettlements.get(rootId)?.executions === n.executions) return this.retrySettlements(rootId);
     if (!result.ok && !result.needsInput && !result.continue && this.closing) return;
     const live = this.turns.get(rootId);
-    if (live && n.evidence?.replyCheck) return;
     // Dropping the handle without an abort makes turnEnded ignore the run() result that follows.
     this.turns.delete(rootId);
     const evidence = result.evidence ? { evidence: result.evidence } : {};

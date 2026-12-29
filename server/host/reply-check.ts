@@ -1,7 +1,10 @@
 import { createHash } from "node:crypto";
 import { requestNeedsInput } from "../guarded-requests.ts";
+import type { ProviderRegistry } from "../harness/registry.ts";
+import { redactSecretsInText } from "../redact.ts";
 import type { Assignment, RunResult, TurnEvidence } from "../runtime/types.ts";
-import type { Message } from "../store.ts";
+import type { SideJobs } from "../side-jobs.ts";
+import type { Message, Store } from "../store.ts";
 import { trackedRequestCompletion } from "./direct-request-result.ts";
 
 interface Host {
@@ -128,3 +131,42 @@ export function createReplyCheck(host: Host) {
 }
 
 export type ReplyCheck = ReturnType<typeof createReplyCheck>;
+
+export function createLocalReplyCheck({ store, registry, sideJobs, owner, allowed }: {
+  store: Store;
+  registry: ProviderRegistry;
+  sideJobs(): SideJobs;
+  owner(thread: string): { stopped?: boolean; messageId?: string; turnId: string | null } | undefined;
+  allowed(botId: string, threadId: string): boolean;
+}) {
+  const enabled = new Set(process.env.OMB_FINISH_REQUESTS?.split(",").map(id => id.trim()).filter(Boolean));
+  if (!enabled.size) return;
+  return createReplyCheck({
+    snapshot({ assignee: { botId, destination: { threadId } }, sourceMessageId }) {
+      if (!enabled.has(botId) || !allowed(botId, threadId)) return;
+      const request = owner(threadId);
+      if (request && (request.stopped || request.messageId !== sourceMessageId)) return;
+      const bot = store.projectBotForTask(botId, threadId), task = store.taskByThread(botId, threadId);
+      const instance = bot && registry.get(bot.modelSelection.instanceId);
+      if (!bot || bot.checkWork || bot.approvalMode === "custom" || !task || task.closedBy || task.archivedAt ||
+          task.outside || task.botApi || !instance?.enabled || instance.driverKind !== "codex") return;
+      return { path: store.activePath(threadId), scope: [bot.modelSelection, bot.approvalMode, bot.toolScope,
+        task.modelSelection, task.approvalMode, task.projectId, task.cwd ?? bot.cwd] };
+    },
+    async text({ assignee: { botId, destination: { threadId } } }, prompt, signal) {
+      const bot = store.projectBotForTask(botId, threadId);
+      if (!bot || redactSecretsInText(prompt, botId) !== prompt) return;
+      const writer = sideJobs().text("reply-check", botId, { threadId, ownOnly: true, modelSelection: bot.modelSelection });
+      const answer = await writer?.generateText(prompt, { signal, timeoutMs: 20000, maxOutputTokens: 1800 });
+      if (answer && redactSecretsInText(answer, botId) === answer) return answer;
+    },
+    publish: (thread, row) => store.appendMessage(thread, row),
+    settle(thread, messageId, turnId) {
+      const request = owner(thread);
+      if (request && (request.stopped || request.messageId !== messageId)) return false;
+      if (!store.patchMessage(thread, messageId, { requestPending: false })) return false;
+      if (request) request.turnId = turnId;
+      return true;
+    },
+  });
+}
