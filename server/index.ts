@@ -483,6 +483,7 @@ import { isScriptThread } from "./routine-script-thread.ts";
 import { connectorAccessDecision, describeConnectorScopes } from "../shared/connector-scopes.ts";
 import { bindThreadLogCapProvider, exitPastStuckLogs, threadLogCapOrDefault } from "./thread-log-rotation.ts";
 import { prepareHostTurnResult, settleDirectRoot } from "./host/direct-settlement.ts";
+import { createReplyCheck } from "./host/reply-check.ts";
 import { createTunnelRequestHandler, doorBaseUrl, startWebhookIngress } from "./webhook-ingress.ts"; import { createBotApiHost } from "./bot-api-host.ts"; import { cookieKeptFromOtherPorts, ownAddressMatcher } from "./platform/app-admin.ts"; import { pairCommand } from "./cli-invocation.ts"; import { createCustomersRoutes } from "./routes/customers.ts"; import { tenantsUsedHere } from "./license-tenants.ts"; import { BotApiManager } from "./bot-api.ts"; import { BOT_API_PARTS, BOT_API_REFUSAL, BOT_API_TOOLS, botApiRouteRefused } from "./bot-api-fence.ts";
 import { addressFor } from "./webhook-address.ts";
 import { assertModelVariantSupported, memberTurnSelection } from "./member-turn.ts";
@@ -1990,9 +1991,11 @@ function directRootQueued(threadId: string): boolean {
   return coordinator.active().some((n) => !n.parentId && !n.groupId && n.threadId === threadId && n.status === "queued");
 }
 
+const checkRepliesFor = new Set(process.env.OMB_FINISH_REQUESTS?.split(",").map(id => id.trim()).filter(Boolean));
+
 function directRootPending(threadId: string): boolean {
   return coordinator.active().some((n) => !n.parentId && !n.groupId && n.threadId === threadId &&
-    (n.status === "waiting" || n.status === "resume" || n.status === "queued"));
+    (n.status === "waiting" || n.status === "resume" || n.status === "queued" || n.checkingReply));
 }
 
 function settleDirectFollowup(generation: string | undefined, outcome: DirectTurnOutcome = { ok: false, text: "The coordinated turn was interrupted" }): void {
@@ -3829,6 +3832,35 @@ const handedLines: HandedLineDeps | undefined = CLOUD_TEAM ? undefined : { store
     botOfThread: threadId => store.botByThread(threadId)?.id,
   },
   host: remoteHandoff.host(botLink.link.host({ holdReason: (node) => queuedStatus(node), statusReply: (requester, prompt, signal) => sideJobs.text("status-reply", requester)?.generateText(prompt, { signal, timeoutMs: STATUS_REPLY_TIMEOUT_MS }) ?? Promise.resolve(undefined),
+    replyCheck: !checkRepliesFor.size || CLOUD_HOME || HOSTED_WORKSPACE || CLOUD_TEAM ? undefined : createReplyCheck({
+      snapshot({ assignee: { botId, destination: { threadId } }, sourceMessageId }) {
+        const owner = directRequestOwners.get(threadId);
+        if (!checkRepliesFor.has(botId) || workspaceTeam() || currentPrivacy().offTheGrid || botHolds.held(botId) ||
+            (owner && (owner.stopped || owner.messageId !== sourceMessageId)) || guestDrivenTurns.has(threadId) || cloudGuestDriven(threadId) ||
+            proactive.fence.confines(threadId) || linkLimits.held(threadId)) return;
+        const bot = store.projectBotForTask(botId, threadId), task = store.taskByThread(botId, threadId);
+        const instance = bot && registry.get(bot.modelSelection.instanceId);
+        if (!bot || bot.checkWork || bot.approvalMode === "custom" || !task || task.closedBy || task.archivedAt ||
+            task.outside || task.botApi || !instance?.enabled || instance.driverKind !== "codex") return;
+        return { path: store.activePath(threadId), scope: [bot.modelSelection, bot.approvalMode, bot.toolScope,
+          task.modelSelection, task.approvalMode, task.projectId, task.cwd ?? bot.cwd] };
+      },
+      async text({ assignee: { botId, destination: { threadId } } }, prompt, signal) {
+        const bot = store.projectBotForTask(botId, threadId);
+        if (!bot || redactSecretsInText(prompt, botId) !== prompt) return;
+        const writer = sideJobs.text("reply-check", botId, { threadId, ownOnly: true, modelSelection: bot.modelSelection });
+        const answer = await writer?.generateText(prompt, { signal, timeoutMs: 20000, maxOutputTokens: 1800 });
+        if (answer && redactSecretsInText(answer, botId) === answer) return answer;
+      },
+      publish: (thread, row) => store.appendMessage(thread, row),
+      settle(thread, messageId, turnId) {
+        const owner = directRequestOwners.get(thread);
+        if (owner && (owner.stopped || owner.messageId !== messageId)) return false;
+        if (!store.patchMessage(thread, messageId, { requestPending: false })) return false;
+        if (owner) owner.turnId = turnId;
+        return true;
+      },
+    }),
     validate: (node, parent) => node.mode === "notify" && node.status !== "queued" ? undefined
       : !node.parentId && node.groupId ? roomRootProblem(node)
       : roomHandoffProblem(node, parent),

@@ -133,7 +133,9 @@ export class Runtime {
         let stop: string | null;
         const handedOut = childrenSince(this.store, n).length > 0;
         const outward = handedOut && !n.reviewingReports ? undefined : this.outwardOf(n);
-        if (handedOut && !outward) {
+        if (n.evidence?.replyCheck) {
+          this.settle(n, "failed", "interrupted", "The answer check was interrupted. No work was repeated.");
+        } else if (handedOut && !outward) {
           if (n.reviewDeferred) { delete n.reviewingReports; delete n.reviewDeferred; }
           n.status = "waiting"; n.restart = "cut"; n.lastActivityAt = now; delete n.asks;
           this.store.update(n, { kind: "restart_reconciled", at: now, detail: "waiting: cut after handing out work" });
@@ -191,6 +193,7 @@ export class Runtime {
     if (this.pendingSettlements.get(rootId)?.executions === n.executions) return this.retrySettlements(rootId);
     if (!result.ok && !result.needsInput && !result.continue && this.closing) return;
     const live = this.turns.get(rootId);
+    if (live && n.evidence?.replyCheck) return;
     // Dropping the handle without an abort makes turnEnded ignore the run() result that follows.
     this.turns.delete(rootId);
     const evidence = result.evidence ? { evidence: result.evidence } : {};
@@ -623,6 +626,11 @@ export class Runtime {
       });
       this.touch(n, ...root && root.id !== n.id ? [root] : []);
       return;
+    }
+    if (result.kind === "completed" && !n.parentId && !n.evidence?.replyCheck && this.runner.checkReply) {
+      const check = this.safe("checkReply", () => this.runner.checkReply?.(n, result.text));
+      if (this.lastThrew) return this.settle(n, "failed", "stalled", "Could not check the original request.");
+      if (check) return this.settleTurn(n, check, live);
     }
     const ownTurn = !n.parentId;
     const fault = result.kind === "failed" && result.failure ? hostFaultOf(result.failure.text, result.failure.stopReason) : null;

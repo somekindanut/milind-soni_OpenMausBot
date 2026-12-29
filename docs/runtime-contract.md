@@ -49,6 +49,17 @@ queued ──admit──> running ──turn ends──> completed | failed | ca
 - **Stop awaiting** (the person stops the requester's conversation, a bot's thread or a room thread): children that never started are cancelled; running children keep their process and still report; the requester's node is cancelled and nothing resumes it. Stop in a room is this for the room thread, then the room's remaining rows are cancelled.
 - **A goal run routes its own steps.** A room goal step's node (`goalRunId`) ends plainly however its turn ended: the run reassigns around a member that could not get its seat, and a step that left a card open ends; the runtime never runs a step a second time, and after a restart a step's rerun is refused (the run ended with the restart), silently.
 
+### Unfinished direct replies
+
+On a local, single-user server, `OMB_FINISH_REQUESTS` opts in a comma-separated list of Codex bot IDs. The default is off.
+After a successful chat turn and any hand-offs, a failed tool or words suggesting an error, a progress update or an unresolved diagnosis can trigger one continuation on the same assignment.
+The host rechecks the original message, terminal turn, permissions and thread. It sends the request and previous reply to the thread's model, with tools disabled.
+One low-effort call proposes a text answer or keeps the original. A second checks it. Both count toward the bot's budget.
+Only an approved answer can settle the pending request. A replacement is appended in the same chat. The first reply stays visible.
+This is a heuristic for self-contained text requests. It can miss a stall or misjudge an answer. It never reruns a tool or verifies external delivery.
+An inconclusive check ends `failed/stalled`. After a restart, queued checks can start, but a started check needs a matching saved replacement or ends interrupted.
+Both phases are stored as `running` with `restart=rerun` so an older reader stops safely. The continuation distinguishes a queued check on a new reader.
+
 ## 3. One level rule
 
 `level = max(own, inherited)` in the order `ask < edits < auto < full`. `custom` never travels.

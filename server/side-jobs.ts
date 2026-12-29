@@ -51,7 +51,7 @@ export function reliedOnEngines(cfg: HelperConfig & { defaultModelSelection?: { 
  * or on an engine without one (Codex, ACP engines) its background call, which runs with no MCP servers in an empty folder. */
 /** "suggested-reply": the composer's next-line suggestion, only ever on the bot's own engine's smallest model. */
 /** "meeting-director": the one model that runs a live room meeting, on the room's own engine. */
-export type SideJob = "compaction" | "memory" | "skill-review" | "setup-suggestions" | "representative" | "status-reply" | "skill-burger" | "suggested-reply" | "thread-title" | "side-question" | "quick-actions" | "meeting-route" | "meeting-director";
+export type SideJob = "compaction" | "memory" | "skill-review" | "setup-suggestions" | "representative" | "status-reply" | "skill-burger" | "suggested-reply" | "thread-title" | "side-question" | "quick-actions" | "meeting-route" | "meeting-director" | "reply-check";
 
 export type SideJobInstance = Pick<ProviderInstance, "instanceId" | "driverKind" | "enabled" | "generateText" | "generateMemoryText" | "openTextSession" | "models" | "quickModelsUsable" | "openRouter"> & {
   adapter: { capabilities: Pick<ProviderAdapter["capabilities"], "agentsMcp"> };
@@ -190,14 +190,15 @@ export function createSideJobs(deps: SideJobsDeps): SideJobs {
   const booked = (job: SideJob, bot: SideJobBot, instance: SideJobInstance, call: TextCall, trigger: UsageTrigger, fixed: () => TextGenerationOptions): SideJobText["generateText"] =>
     async (prompt, options) => {
       const { checkModel, ...generation } = fixed();
-      const budgetBot = job === "thread-title" || job === "meeting-route" || job === "meeting-director" ? bot.id : undefined;
+      const onThread = job === "thread-title" || job === "reply-check";
+      const budgetBot = onThread || job === "meeting-route" || job === "meeting-director" ? bot.id : undefined;
       if (!checkModel) deps.assertWithinBudget(budgetBot);
-      const threadId = job === "thread-title" ? bot.threadId : `${job}-${randomUUID()}`;
+      const threadId = onThread ? bot.threadId : `${job}-${randomUUID()}`;
       return call(prompt, {
         ...options,
         ...generation,
         // The thread a title is for also fills a server's {threadId} request header.
-        ...(job === "thread-title" ? { finalTextOnly: true, threadId: bot.threadId } : {}),
+        ...(onThread ? { finalTextOnly: true, threadId: bot.threadId } : {}),
         ...(checkModel ? { checkModel: (model: string) => {
           checkModel(model);
           deps.assertWithinBudget(budgetBot);
@@ -333,7 +334,8 @@ export function createSideJobs(deps: SideJobsDeps): SideJobs {
   function find(job: SideJob, botId: string, at: SideJobContext): SideJobText | null {
     const record = deps.bot(botId);
     if (!record) return null;
-    const bot = at.threadId ? { ...record, threadId: at.threadId } : record;
+    const bot = at.threadId ? { ...record, threadId: at.threadId,
+      ...(job === "reply-check" && at.modelSelection ? { modelSelection: at.modelSelection } : {}) } : record;
     const person = at.askedBy ? { email: at.askedBy } : {}, trigger: UsageTrigger = { kind: "bot", botId, ...person };
     const selection = (job === "thread-title" ? at.modelSelection : undefined) ?? bot.modelSelection;
     const own = at.instance ?? deps.instance(selection.instanceId);
@@ -352,11 +354,13 @@ export function createSideJobs(deps: SideJobsDeps): SideJobs {
       if (own.driverKind === "claudeAgent" && ownTitleModel && !ONE_OFF_MODEL_ID.test(ownTitleModel)) return null;
     }
     if (job === "suggested-reply") return lightText(bot, own, trigger);
-    if (job === "meeting-route" || job === "meeting-director") {
+    if (job === "reply-check" && (own.driverKind !== "codex" || !at.threadId)) return null;
+    if (job === "meeting-route" || job === "meeting-director" || job === "reply-check") {
       const selected = meetingSelection(bot, own);
-      const call = ownCall(job, own);
+      const call = job === "reply-check" ? own.generateMemoryText?.bind(own) : ownCall(job, own);
       if (!selected || !call) return null;
-      return { via: "engine", generateText: booked(job, bot, own, call, trigger, () => ({ requireModel: true, effort: null, ...selected })) };
+      return { via: "engine", generateText: booked(job, bot, own, call, trigger, () =>
+        ({ requireModel: true, effort: null, ...selected, ...(job === "reply-check" ? { effort: "low" } : {}) })) };
     }
     const selectedMemory = job === "memory" && bot.memoryModel?.instanceId === own.instanceId ? bot.memoryModel : undefined;
     if (selectedMemory && (!own.openRouter || !own.enabled || !own.generateText)) return null;

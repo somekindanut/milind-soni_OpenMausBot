@@ -124,6 +124,7 @@ export function view(a: Assignment, parent?: Assignment): HandoffView {
   if (a.independent) node.independent = true;
   if (a.reviewDeferred) node.reviewDeferred = true;
   if (a.pendingAmendments?.length) node.hasPendingAmendments = true;
+  if (a.status === "running" && a.evidence?.replyCheck) node.checkingReply = true;
   if (a.continuation !== undefined) node.continuation = { ...a.continuation };
   if (a.goalRunId !== undefined) node.goalRunId = a.goalRunId;
   if (a.sourceMessageId !== undefined) node.sourceMessageId = a.sourceMessageId;
@@ -167,6 +168,7 @@ export class RuntimeCoordinator implements Coordinator {
   private readonly awaitingRecoveryProgress = new Set<string>();
   private readonly recoveryChanged: (() => void) | undefined;
   private readonly host: CoordinatorHost;
+  private readonly closing = new AbortController();
   private readonly handoffLimit: HandoffLimit | undefined;
   private readonly store: RuntimeStore;
   private readonly pending: () => ReadonlySet<string>;
@@ -225,6 +227,13 @@ export class RuntimeCoordinator implements Coordinator {
       } catch (error) {
         this.log(`delegations.json not imported: ${String(error)}`);
       }
+    }
+    if (this.host.replyCheck) for (const root of this.store.all({ nonTerminal: true, roots: true })) {
+      if (root.status !== "running" || !root.evidence?.replyCheck) continue;
+      try {
+        const saved = this.currentRequest(root) && this.host.replyCheck.receipt(root);
+        if (saved) this.runtime.end(root.id, { ok: true, text: saved });
+      } catch { this.log(`Could not reconcile the answer for ${root.id}`); }
     }
     this.runtime.open();
   }
@@ -720,6 +729,7 @@ export class RuntimeCoordinator implements Coordinator {
   }
 
   close(): void {
+    this.closing.abort();
     this.runtime.close();
   }
 
@@ -751,6 +761,7 @@ export class RuntimeCoordinator implements Coordinator {
   private runner(): TurnRunner {
     const host = this.host;
     return {
+      checkReply: host.replyCheck?.select,
       validate: (a, parent) => host.validate(view(a, parent), parent && this.project(parent)),
       canStart: a => {
         const node = this.project(a);
@@ -791,7 +802,19 @@ export class RuntimeCoordinator implements Coordinator {
     }
   }
 
+  private currentRequest(root: Assignment): boolean {
+    const node = view(root);
+    return !this.store.hasOtherRootInThreadSince(node.threadId, root.createdAt, root.id) &&
+      !this.host.validate(node) && this.host.levelOf(node).level === root.level;
+  }
+
   private async run(a: Assignment, input: RunInput, signal: AbortSignal): Promise<RunResult> {
+    if (a.evidence?.replyCheck) {
+      if (!this.host.replyCheck || input.turn !== "continued" || a.executions !== a.evidence.replyCheck.attempt) {
+        return { kind: "failed", outcome: "stalled", text: "Cannot resume the answer check." };
+      }
+      return this.host.replyCheck.finish(a, AbortSignal.any([signal, this.closing.signal]), () => this.currentRequest(a));
+    }
     const first = input.turn === "first" || input.turn === "rerun" ? this.answeredElsewhere(a) : undefined;
     if (first && input.turn === "first") this.host.joined?.(this.project(a), this.project(first));
     const answer = first ? await this.joinAnswer(a, first.id, signal) : undefined;

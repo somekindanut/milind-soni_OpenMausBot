@@ -201,6 +201,7 @@ export interface Assignment {
 export type Answerer = { kind: "bot"; botId: string } | { kind: "default" };
 
 export interface TurnEvidence {
+  replyCheck?: { key: string; attempt: number; reason: "error" | "progress" | "diagnosis" | "tool" };
   commands?: number;
   filesChanged?: string[];
   toolCalls?: number;
@@ -342,6 +343,7 @@ export interface EnvelopeNames {
 
 /** What the runtime needs from the server. No method may throw into the runtime: a throw is logged and read as "not now". */
 export interface TurnRunner {
+  checkReply?(root: Assignment, text: string): RunResult | undefined;
   /** Recheck addresses and routes right before every dispatch. A string
    * refuses the assignment with that reason. */
   validate(a: Assignment, parent?: Assignment): string | undefined;
