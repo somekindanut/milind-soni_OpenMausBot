@@ -413,7 +413,7 @@ export const CodexDriver: ProviderDriver<CodexConfig> = {
           // Native shell snapshots can restore variables the shell policy removed.
           ...(turn.toolScope === undefined && !authBridge ? [] : ["-c", "features.shell_snapshot=false"]),
           // A guest-driven turn: no shell, no file reads (-c wins over config files).
-          ...turnConfigArgs, ...(turn.readOnlyFollowup ? ["-c", 'web_search="disabled"'] : [])];
+          ...turnConfigArgs, ...(turn.readOnlyFollowup ? ["-c", 'web_search="disabled"', "-c", "features.view_image=false"] : [])];
         const codexConfig = codexConfigMcp(env), declaredInCodexConfig = codexConfig.names;
         if (turn.toolScope !== undefined) appServerArgs.push(...codexMcpDisableArgs(declaredInCodexConfig));
         const baseEnv = new Map(Object.entries(env).filter(([, value]) => value !== undefined));

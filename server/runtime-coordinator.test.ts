@@ -238,10 +238,11 @@ describe("checking an unfinished direct reply", () => {
     } finally { next.close(); await removeTempDir(directory); }
   });
 
-  it.each(["queued", "dispatched", "published"])("reopens the assignment after %s without a second check", async scenario => {
+  it.each(["queued", "dispatched", "resuming", "published"])("reopens the assignment after %s without a second check", async scenario => {
     const directory = mkdtempSync(join(tmpdir(), "reply-check-"));
     const { runtime, end, host, path, source, write, open } = setup(directory);
     if (scenario === "dispatched") write.mockImplementationOnce(() => new Promise(() => {}));
+    if (scenario === "resuming") host.script = () => "hold";
     if (scenario === "published") {
       const finish = host.replyCheck!.finish;
       host.replyCheck!.finish = async (...args) => { await finish(...args); return new Promise(() => {}); };
@@ -250,14 +251,16 @@ describe("checking an unfinished direct reply", () => {
     if (scenario !== "queued") runtime.tick();
     await flush();
     runtime.close();
+    if (scenario === "resuming") expect(host.runs[0].signal.aborted).toBe(false);
     const next = open();
     try {
       next.tick();
       await flush();
-      expect(next.node("root")).toMatchObject(scenario === "dispatched" ? { status: "failed", outcome: "interrupted" } : { status: "completed" });
-      expect(write).toHaveBeenCalledTimes(scenario === "dispatched" ? 1 : 2);
-      expect(source.requestPending).toBe(scenario === "dispatched");
-      expect(path).toHaveLength(scenario === "dispatched" ? 2 : 3);
+      const interrupted = scenario === "dispatched" || scenario === "resuming";
+      expect(next.node("root")).toMatchObject(interrupted ? { status: "failed", outcome: "interrupted" } : { status: "completed" });
+      expect(write).toHaveBeenCalledTimes(interrupted ? 1 : 2);
+      expect(source.requestPending).toBe(interrupted);
+      expect(path).toHaveLength(interrupted ? 2 : 3);
     } finally { next.close(); await removeTempDir(directory); }
   });
 });

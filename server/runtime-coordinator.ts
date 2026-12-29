@@ -807,7 +807,7 @@ export class RuntimeCoordinator implements Coordinator {
 
   private currentRequest(root: Assignment): boolean {
     const node = view(root);
-    return !this.store.hasOtherRootInThreadSince(node.threadId, root.createdAt, root.id) &&
+    return !this.store.hasOtherRootInThreadSince(node.threadId, root.createdAt, root.id, true) &&
       !this.host.validate(node) && this.host.levelOf(node).level === root.level;
   }
 
@@ -818,7 +818,7 @@ export class RuntimeCoordinator implements Coordinator {
       }
       const active = AbortSignal.any([signal, this.closing.signal]);
       return this.host.replyCheck.finish(a, active, () => this.currentRequest(a), this.now,
-        () => this.host.run(view(a), false, active, { text: resumeNote, note: resumeNote, restartNote: "", turn: "continued" }));
+        () => this.host.run(view(a), false, signal, { text: resumeNote, note: resumeNote, restartNote: "", turn: "continued" }));
     }
     const first = input.turn === "first" || input.turn === "rerun" ? this.answeredElsewhere(a) : undefined;
     if (first && input.turn === "first") this.host.joined?.(this.project(a), this.project(first));
