@@ -203,6 +203,30 @@ describe("checking an unfinished direct reply", () => {
     expect(verdict).toBe("BLOCKED");
   });
 
+  it.each(["fresh", "unverified", "failed", "pending", "unknown", "sending", "send-unknown", "done", "permission_denied", "missing_data"])("checks a tool that exited successfully but reported failure (%s)", async scenario => {
+    const { runtime, host, end, path, source, write } = setup();
+    const record = (turnId: string, output: string) => path.push({ id: turnId, turnId, requestMessageId: source.id,
+      role: "bot", kind: "activity", at: 2, tool: { name: "lookup", itemId: turnId, ok: true, output } });
+    const blocked = ["unknown", "sending", "send-unknown", "permission_denied", "missing_data"].includes(scenario);
+    const failure = { status: "source_unavailable", failure_code: "missing_receipt" };
+    record("first", JSON.stringify({ exitCode: 0, output: blocked ? { status: scenario } : failure }));
+    if (scenario === "done") write.mockResolvedValueOnce("DONE");
+    host.script = () => {
+      const answer = { ...path.at(-1)!, at: 3, id: "answer", turnId: "second", text: "79" };
+      if (scenario !== "unverified") record("second", JSON.stringify(scenario === "fresh" ? 79 : scenario === "pending" ? { status: "pending" } : failure));
+      path.push(answer);
+      return { ok: true, text: answer.text, evidence: { toolCalls: scenario === "unverified" ? 0 : 1 } };
+    };
+    end("The lookup finished.", { toolCalls: 1, okToolCalls: 1 });
+    runtime.tick();
+    await flush();
+    expect(runtime.node("root")?.status).toBe(scenario === "fresh" ? "completed" : "failed");
+    expect(source.requestPending).toBe(scenario !== "fresh");
+    if (blocked) expect(write).not.toHaveBeenCalled();
+    if (blocked || scenario === "done") expect(host.runs).toHaveLength(0);
+    runtime.close();
+  });
+
   it("persists one wait and checks the resumed tool result without giving the decider chat data", async () => {
     const directory = mkdtempSync(join(tmpdir(), "reply-wait-"));
     let now = 1000;

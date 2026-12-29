@@ -87,6 +87,7 @@ export interface HandoffView {
   reviewDeferred?: true;
   hasPendingAmendments?: true;
   checkingReply?: true;
+  routineRunId?: string;
   continuation?: { note: string; handoffPath?: string; count: number };
   goalRunId?: string;
   /** The original message of a direct person request, assigned by the host. */

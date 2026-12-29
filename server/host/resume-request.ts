@@ -1,6 +1,7 @@
 import type { HostTurnResult } from "../coordinator.ts";
 import type { Decider } from "../decider/index.ts";
 import type { Message } from "../store.ts";
+import { toolResult } from "./result-check.ts";
 
 const replyOptions = {
   CONTINUE: "Only a plan, error or diagnosis. One read-only attempt can finish the request now.",
@@ -32,6 +33,10 @@ export async function verifyReply(request: string, previous: string, rows: Messa
   text: (prompt: string) => Promise<string | undefined>) {
   const answer = result ? result.text.trim() : previous;
   const tools = rows.filter(row => row.tool?.itemId).map(row => row.tool!);
+  if (tools.some(tool => {
+    const receipt = toolResult(tool.output);
+    return receipt && receipt !== "verified";
+  })) return false;
   if (!answer || answer.length > 6000 || (result && (!result.ok || result.cap || result.cards || result.approvalAsk ||
       result.question || result.stalled || answer === previous.trim() || result.evidence?.outward?.length ||
       result.evidence?.filesChanged?.length || result.evidence?.errors?.length ||

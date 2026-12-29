@@ -10,6 +10,7 @@ import type { SideJobs } from "../side-jobs.ts";
 import type { Message, Store } from "../store.ts";
 import { trackedRequestCompletion } from "./direct-request-result.ts";
 import { decideReply, verifyReply } from "./resume-request.ts";
+import { toolResult } from "./result-check.ts";
 
 interface Host {
   snapshot(root: Assignment): { scope: unknown; path: Message[] } | undefined;
@@ -48,17 +49,24 @@ function capture(root: Assignment, host: Host) {
       rows.at(-1)?.turnId !== reply.turnId || reply.requestMessageId !== source.id) return;
   const scope = digest([root.id, root.level, root.assignee, snapshot.scope, source.id, source.text]);
   const key = (count = rows.length) => digest([scope, rows.slice(0, count).map(row => [row.id, row.turnId, row.text, row.tool])]);
-  return { key, source, rows, turn: reply.turnId, request: source.text, previous: reply.text };
+  const receipt = toolResult(rows.findLast(row => row.tool?.itemId)?.tool?.output);
+  return { key, source, rows, receipt, turn: reply.turnId, request: source.text, previous: reply.text };
 }
 
 export function createReplyCheck(host: Host) {
   function select(root: Assignment, answer: string): RunResult | undefined {
     if (!root.sourceMessageId || root.goalRunId || root.restarts || root.level === "custom" || root.assignee.destination.groupId ||
         root.origin.kind !== "person" || root.origin.source !== "chat" || root.requester.kind !== "person") return;
-    const reason = reasonFor(answer.trim(), root.evidence);
-    if (!reason && !/missing (data|input)|权限不足|数据不足/iu.test(answer)) return;
+    const signal = reasonFor(answer.trim(), root.evidence);
+    const missing = /missing (data|input)|权限不足|数据不足/iu.test(answer);
+    if (!signal && !root.evidence?.toolCalls && !missing) return;
     const context = capture(root, host);
     if (!context?.source.requestPending || context.previous.trim() !== answer.trim() || stop.test(context.request)) return;
+    const reason = context.receipt === "failed" ? "tool" : signal;
+    if (context.receipt === "blocked" || context.rows.some(row => row.tool?.itemId && toolResult(row.tool.output) === "uncertain")) {
+      return stalled("Check the previous outcome or required input before continuing.");
+    }
+    if (!reason && !missing) return;
     const unsafe = (line: string) => uncertain.test(line) || blocked.test(line);
     if (root.evidence?.outward?.length || root.evidence?.filesChanged?.length || unsafe(answer) ||
         root.evidence?.errors?.some(unsafe) || context.rows.some(({ tool }) => tool?.itemId &&
@@ -98,6 +106,7 @@ export function createReplyCheck(host: Host) {
           (result && (next.turn === context.turn || next.previous.trim() !== result.text.trim() ||
             reasonFor(next.previous) || blocked.test(next.previous)))) return stalled("The continuation made no verified progress.");
       const rows = result ? next.rows.slice(context.rows.length) : next.rows;
+      if (context.receipt === "failed" && (!result || !rows.some(row => row.turnId === next.turn && row.tool?.itemId && row.tool.ok))) return stalled("Missing a new tool result.");
       const key = next.key();
       if (!await verifyReply(context.request, context.previous, rows, result, text) || current()?.key() !== key ||
           !trackedRequestCompletion([next.source, ...next.rows], new Set(), { messageId: next.source.id, turnId: next.turn }) ||
@@ -118,7 +127,7 @@ export function createLocalReplyCheck({ store, registry, sideJobs, decider, owne
   owner(thread: string): { stopped?: boolean; messageId?: string; turnId: string | null } | undefined;
   allowed(botId: string, threadId: string): boolean;
 }) {
-  const enabled = new Set(process.env.OMB_FINISH_REQUESTS?.split(",").map(id => id.trim()).filter(Boolean));
+  const enabled = new Set(process.env.OMB_FINISH_REQUESTS?.split(",").map(id => id.trim()).filter(id => id && !id.startsWith("routine:")));
   if (!enabled.size) return;
   return createReplyCheck({
     decider,

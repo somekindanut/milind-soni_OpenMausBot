@@ -8,6 +8,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { SCHEDULER_STOP_WAIT_MS, STOP_CONFIRM_WAIT_MS } from "./routine-bounds.ts";
 import { UNREADABLE_RETRY_MS } from "./routine-file.ts";
 import { RoutineManager, type RoutineManagerOptions, type RoutineRun } from "./routines.ts";
+import { routineResultCheck } from "./host/result-check.ts";
+import { toolDetailPreview } from "./tool-summary.ts";
 
 const MINUTE = 60_000, HOUR = 60 * MINUTE;
 const START = Date.parse("2026-11-16T08:00:00Z");
@@ -54,6 +56,32 @@ afterEach(() => {
 });
 
 describe("a routine whose runs fail", () => {
+  it.each(["completed", "no_change", "unverified", "failed", "unknown", "sending", "stale", "different", "missing", "conflict", "nonzero"])(
+    "checks the scheduled result after hand-offs without replaying the run (%s)", async status => {
+      const h = harness();
+      const routine = h.manager.create(every(10));
+      let pending = true;
+      const output = JSON.stringify({ status: ["no_change", "failed", "unknown", "sending"].includes(status) ? status : "completed",
+        verified: status === "unverified" ? undefined : true, failure_code: status === "conflict" ? "missing_receipt" : undefined });
+      h.options.hasPendingDelegations = () => pending;
+      h.options.checkRoutineResult = routineResultCheck(`routine:${routine.id}=verify`, () => status === "missing" ? [] : [{
+        id: "activity", at: START + 10 * MINUTE, turnId: status === "stale" ? "before" : "final", role: "bot", kind: "activity",
+        tool: { itemId: "call", name: status === "different" ? "other" : "verify", ok: true,
+          output: toolDetailPreview({ output, exitCode: status === "nonzero" ? 1 : 0 }) },
+      }]);
+      await h.tickAt(START + 10 * MINUTE);
+      expect(h.done("thread-1")?.status).toBe("waiting");
+      pending = false;
+      const finish = () => h.event("thread-1", "turn.completed", { turnId: "final", ok: true });
+      const expected = ["completed", "no_change"].includes(status) ? "completed" : "failed";
+      expect(finish()?.status).toBe(expected);
+      expect(finish()).toBeNull();
+      h.restart();
+      await h.tickAt(START + 11 * MINUTE);
+      expect(h.runs().map(run => run.status)).toEqual([expected]);
+      expect(h.started).toHaveLength(1);
+    });
+
   it("stays on through three cloud-computer start failures in a row, and runs its next occurrence once the computer works", async () => {
     const h = harness();
     h.manager.create(every(24 * 60));
