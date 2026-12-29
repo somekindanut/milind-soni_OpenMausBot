@@ -64,11 +64,12 @@ describe("a routine whose runs fail", () => {
       const output = JSON.stringify({ status: ["no_change", "failed", "unknown", "sending"].includes(status) ? status : "completed",
         verified: status === "unverified" ? undefined : true, failure_code: status === "conflict" ? "missing_receipt" : undefined });
       h.options.hasPendingDelegations = () => pending;
-      h.options.checkRoutineResult = routineResultCheck(`routine:${routine.id}=verify`, () => status === "missing" ? [] : [{
+      const check = routineResultCheck(`routine:${routine.id}=verify`, () => status === "missing" ? [] : [{
         id: "activity", at: START + 10 * MINUTE, turnId: status === "stale" ? "before" : "final", role: "bot", kind: "activity",
         tool: { itemId: "call", name: status === "different" ? "other" : "verify", ok: true,
           output: toolDetailPreview({ output, exitCode: status === "nonzero" ? 1 : 0 }) },
       }]);
+      h.options.finalFailure = (_, run, turn) => check?.(run, turn) ?? null;
       await h.tickAt(START + 10 * MINUTE);
       expect(h.done("thread-1")?.status).toBe("waiting");
       pending = false;
@@ -170,7 +171,7 @@ describe("a routine whose runs fail", () => {
     const SAID = "\"Fix new bugs\" can't use your PC because it isn't confirmed as yours: it was last changed or made outside your own chats. Open it and save it to make it yours again.";
     const h = harness();
     const refusals = new Set<string>();
-    h.options.refusedHandoff = (threadId) => (refusals.has(threadId) ? { text: SAID, partial: false, lendingRefused: true } : null);
+    h.options.finalFailure = (threadId) => (refusals.has(threadId) ? { text: SAID, partial: false, lendingRefused: true } : null);
     h.restart();
     h.manager.create(every(24 * 60));
     for (const day of [1, 2, 3, 4]) {
