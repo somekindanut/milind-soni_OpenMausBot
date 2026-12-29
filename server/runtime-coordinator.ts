@@ -6,6 +6,7 @@ import { eventOrigin, OUTSIDE_EVENT, type WorkOrigin } from "./peer-provenance.t
 import { composeEnvelope, composeQuestion, composeReports, composeResume, composeRootTurn, continuationLine, envelopeNote } from "./runtime/envelope.ts";
 import { handoffLimits } from "./runtime/handoff-limits.ts";
 import { Runtime } from "./runtime/runtime.ts";
+import { resumeNote } from "./host/resume-request.ts";
 import { importLegacyDelegations, importLegacyHandoffs, type LegacyThreadResolver } from "./runtime/import-legacy.ts";
 import { openRuntimeStore, type RuntimeStore } from "./runtime/store.ts";
 import { pendingWork } from "./runtime/work-pending.ts";
@@ -765,6 +766,7 @@ export class RuntimeCoordinator implements Coordinator {
       checkReply: host.replyCheck?.select,
       validate: (a, parent) => host.validate(view(a, parent), parent && this.project(parent)),
       canStart: a => {
+        if ((a.evidence?.replyCheck?.dueAt ?? 0) > this.now()) return false;
         const node = this.project(a);
         return host.busy(node) ? host.holdReason?.(node) ?? false : true;
       },
@@ -814,7 +816,9 @@ export class RuntimeCoordinator implements Coordinator {
       if (!this.host.replyCheck || input.turn !== "continued" || a.executions !== a.evidence.replyCheck.attempt) {
         return { kind: "failed", outcome: "stalled", text: "Cannot resume the answer check." };
       }
-      return this.host.replyCheck.finish(a, AbortSignal.any([signal, this.closing.signal]), () => this.currentRequest(a));
+      const active = AbortSignal.any([signal, this.closing.signal]);
+      return this.host.replyCheck.finish(a, active, () => this.currentRequest(a), this.now,
+        () => this.host.run(view(a), false, active, { text: resumeNote, note: resumeNote, restartNote: "", turn: "continued" }));
     }
     const first = input.turn === "first" || input.turn === "rerun" ? this.answeredElsewhere(a) : undefined;
     if (first && input.turn === "first") this.host.joined?.(this.project(a), this.project(first));

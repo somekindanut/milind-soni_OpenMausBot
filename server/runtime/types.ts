@@ -201,7 +201,7 @@ export interface Assignment {
 export type Answerer = { kind: "bot"; botId: string } | { kind: "default" };
 
 export interface TurnEvidence {
-  replyCheck?: { key: string; attempt: number; reason: "error" | "progress" | "diagnosis" | "tool" };
+  replyCheck?: { key: string; attempt: number; reason: "error" | "progress" | "diagnosis" | "tool"; dueAt?: number };
   commands?: number;
   filesChanged?: string[];
   toolCalls?: number;

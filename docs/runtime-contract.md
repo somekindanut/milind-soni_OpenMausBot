@@ -53,11 +53,12 @@ queued ──admit──> running ──turn ends──> completed | failed | ca
 
 On a local, single-user server, `OMB_FINISH_REQUESTS` opts in a comma-separated list of Codex bot IDs. The default is off.
 After a successful chat turn and any hand-offs, a failed tool or words suggesting an error, a progress update or an unresolved diagnosis can trigger one continuation on the same assignment.
-The host rechecks the original message, terminal turn, permissions and thread. It sends the request and previous reply to the thread's model, with tools disabled.
-One low-effort call proposes a text answer or keeps the original. A second checks it. Both count toward the bot's budget.
-Only an approved answer can settle the pending request. A replacement is appended in the same chat. The first reply stays visible.
-This is a heuristic for self-contained text requests. It can miss a stall or misjudge an answer. It never reruns a tool or verifies external delivery.
-An inconclusive check ends `failed/stalled`. After a restart, queued checks can start, but a started check needs a matching saved replacement or ends interrupted.
+The host rechecks the original message, terminal turn, permissions and thread. A configured decision provider (including Jev or a custom Decisions endpoint) sees only the trigger category and two flags for a transient error and a short reply.
+A confident decision can schedule a single 15-second wait or continue a brief progress report or diagnosis. Ambiguous or unavailable decisions go to the thread's model without tools.
+Codex can take one more turn in the same conversation with read-only sandboxing, approvals disabled, and no MCP, web search or image tools. Narrower native tool scopes are excluded.
+The host checks the saved turn and tool results and asks the thread's model to audit the answer before settling. Both replies may already be visible.
+This heuristic can miss a stall or misjudge an answer. Requests involving uncertain effects or missing input stay unresolved. External delivery is outside this check.
+An inconclusive check ends `failed/stalled`. After restart a queued check can start, but a dispatched check needs a matching settled receipt or ends interrupted.
 Both phases are stored as `running` with `restart=rerun` so an older reader stops safely. The continuation distinguishes a queued check on a new reader.
 
 ## 3. One level rule

@@ -11,7 +11,7 @@ import { TERMINAL, type Assignment, type AssignmentEvent, type EventKind, type I
 const evidenceSchema = z.object({
   replyCheck: z.object({
     key: z.string().regex(/^[a-f0-9]{64}$/), attempt: z.number().int().positive(),
-    reason: z.enum(["error", "progress", "diagnosis", "tool"]),
+    reason: z.enum(["error", "progress", "diagnosis", "tool"]), dueAt: z.number().int().positive().optional(),
   }).optional(),
   commands: z.number().int().nonnegative().optional(),
   filesChanged: z.array(z.string()).optional(),
