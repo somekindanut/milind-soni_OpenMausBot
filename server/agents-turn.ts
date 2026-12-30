@@ -19,6 +19,8 @@ export interface AgentsConversation {
   teamComputer: boolean;
   /** Only bots or automation drive it (`botDrivenConversation`): no turn in it is a person's own message to pick a computer for. */
   botDriven?: boolean;
+  /** The bot's custom approval policy is active for this conversation. */
+  approvalPolicy?: boolean;
   /** `x`: a research credential is held (a treg key or a plan's); `research`: research works for it too; `appHosting`:
    * the plan's included app hosting reaches this server; `inlinePages`: a new page sits in this conversation's reply;
    * `teammateSkills`: the server's setting, "off" leaving the Chief's teammates action out. */
@@ -67,6 +69,7 @@ export function agentsServerEnv(conversation: AgentsConversation, turn: AgentsTu
     OMB_COMPUTER_SELECTION: flag(!conversation.room && bot.computer !== "off" && !conversation.teamComputer && !conversation.botDriven),
     OMB_MOVE_ASK: flag(host.moveAsk === true && !conversation.room && !conversation.botDriven),
     OMB_LOCAL_VM: flag(host.localVm),
+    ...(conversation.approvalPolicy ? { OMB_TOOL_APPROVAL: "1" } : {}),
     [TOOLS_OFF_ENV]: (bot.toolsOff ?? []).join(","),
   };
 }
