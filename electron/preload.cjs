@@ -68,6 +68,7 @@ ipcRenderer.on("app:open-settings", (_event, section) => {
 // The full bridge goes only to the local server's UI; a remote page gets the safe subset, and main enforces the same rule.
 const localOrigin = process.argv.find((arg) => arg.startsWith("--omb-local-origin="))?.slice("--omb-local-origin=".length) ?? null;
 const isLocalPage = !localOrigin || location.origin === localOrigin;
+
 // The look of the page beside the window's rail, kept for the rail's page if it listens after main told it.
 const railLookOf = (look) => (look && typeof look === "object" && typeof look.skin === "string" ? look : null);
 let railLook = null;
@@ -125,9 +126,7 @@ function railKeepsItsSize() {
   const zoom = Number(webFrame?.getZoomFactor?.()) || 1;
   document.documentElement.style.zoom = zoom === 1 ? "" : String(Math.round((1 / zoom) * 10000) / 10000);
 }
-if (typeof window !== "undefined") {
-  for (const type of ["resize", "DOMContentLoaded"]) window.addEventListener(type, railKeepsItsSize);
-}
+if (typeof window !== "undefined") for (const type of ["resize", "DOMContentLoaded"]) window.addEventListener(type, railKeepsItsSize);
 /** A page's typed array can arrive from another realm, where `instanceof Uint8Array` is false. */
 const iconBytes = (value) => (ArrayBuffer.isView(value) ? new Uint8Array(value.buffer, value.byteOffset, value.byteLength) : undefined);
 const REMOTE_SAFE = new Set(["roomSpeech", "platform", "app", "getCapabilities", "onCapabilitiesChanged", "applySkin", "setUnreadCount", "permStatus", "workspaces", "rail", "cloudAdd", "cloudPlan", "cloudSendPage", "placesTogether", "accountSheet", "desktopNotices", "desktopNotifications", "desktopAnalytics", "desktopLanguage", "updatesConsent", "windowControls", "onOpenAppSettings", "windowFrame", "softwareRendering", "appUpdate", "lendComputer"]);
@@ -155,10 +154,63 @@ ipcRenderer.on("desktop-language:changed", (_event, language) => {
 const onHomePage = !isLocalPage && mainConfirms("home:page");
 const onOwnHomePage = !isLocalPage && !onHomePage && mainConfirms("own-home:page");
 const pointCloud = !isLocalPage && !desktopRemoteClient && process.platform === "darwin" && mainConfirms("point-and-ask:cloud");
+const speechInput = id => { void ipcRenderer.invoke("speech:input", id).catch(() => {}); };
+if ((isLocalPage || pointCloud) && !desktopRemoteClient && (process.platform === "darwin" || process.platform === "win32")) {
+  try { const saved = localStorage.getItem("omb-microphone"); if (saved) speechInput(saved); } catch {}
+  ipcRenderer.on("speech:capture", async ({ ports: [port] }, id) => {
+    let stream, context, node, closed = false;
+    const stop = error => {
+      if (!closed && error?.name === "NotAllowedError") port.postMessage("microphone-denied");
+      closed = true;
+      stream?.getTracks().forEach(track => track.stop());
+      node?.disconnect();
+      if (context && context.state !== "closed") void context.close().catch(() => {});
+      port.close();
+    };
+    port.onmessage = ({ data } = {}) => {
+      if (!closed && data === "flush") {
+        if (!node) { port.postMessage("flushed"); return stop(); }
+        node.port.postMessage("flush");
+        return void context.resume().catch(stop);
+      }
+      if (!closed && context && ["pause", "resume"].includes(data)) return void (data === "pause" ? context.suspend() : context.resume()).catch(stop);
+      stop();
+    };
+    port.addEventListener?.("close", stop, { once: true });
+    port.onmessageerror = stop;
+    try {
+      if (!id || typeof id !== "string") return stop();
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: { exact: id } } });
+      const track = stream.getAudioTracks()[0];
+      if (closed || track?.readyState !== "live" || track.getSettings().deviceId !== id) return stop();
+      track.addEventListener("ended", stop, { once: true });
+      context = new AudioContext({ sampleRate: 16000 });
+      const source = `registerProcessor("speech-pcm", class extends AudioWorkletProcessor {
+        constructor() { super();
+          this.port.onmessage = () => { this.done = true; this.port.postMessage("flushed"); };
+        }
+        process([[samples]]) {
+          if (this.done || !samples) return !this.done;
+          const pcm = Int16Array.from(samples, x => Math.max(-32768, Math.min(32767, x * 32768)));
+          this.port.postMessage(pcm.buffer, [pcm.buffer]);
+          return true;
+        } });`;
+      const url = URL.createObjectURL(new Blob([source], { type: "application/javascript" }));
+      try { await context.audioWorklet.addModule(url); } finally { URL.revokeObjectURL(url); }
+      if (closed) return;
+      node = new AudioWorkletNode(context, "speech-pcm", { numberOfOutputs: 0, channelCount: 1, channelCountMode: "explicit" });
+      node.onprocessorerror = stop;
+      node.port.onmessage = ({ data }) => { if (!closed) port.postMessage(data, data === "flushed" ? [] : [data]); };
+      context.createMediaStreamSource(stream).connect(node);
+      await context.resume();
+    } catch (error) { stop(error); }
+  });
+}
+
 const remoteKeys = isLocalPage ? REMOTE_SAFE : new Set([
   ...REMOTE_SAFE,
   ...(!pointCloud && !desktopRemoteClient && process.platform === "darwin" && mainConfirms("point-and-ask:picker") ? ["pointAndAsk", "onChatLink"] : []),
-  ...(pointCloud ? ["pointAndAsk", "pointCaptures", "onChatLink"] : []),
+  ...(pointCloud ? ["speechInput", "pointAndAsk", "pointCaptures", "onChatLink"] : []),
   ...(mainConfirms("update:offered") ? ["updater"] : []),
   ...(onHomePage ? HOME_PAGE : onOwnHomePage ? OWN_HOME_PAGE : []),
 ]);
@@ -211,9 +263,11 @@ function hear(channel, take = (value) => value) {
   };
 }
 
-function roomSpeechAvailable() {
-  if ((isLocalPage && !desktopRemoteClient) || process.platform !== "darwin") return false;
-  try { return ipcRenderer.sendSync("room-speech:available") === true; } catch { return false; }
+function hearState(channel, initial = channel) {
+  return cb => {
+    ipcRenderer.invoke(initial).then(value => cb(value)).catch(() => {});
+    return hear(channel)(cb);
+  };
 }
 
 const bridge = {
@@ -308,18 +362,16 @@ const bridge = {
       act: (action) => navigator.userActivation?.isActive === true && RAIL_ACTIONS.has(action)
         ? ipcRenderer.invoke("rail:act", action) : Promise.reject(new Error("Choose what to open.")),
       onUnread: (cb) => {
-        const handler = (_event, unread) => cb(railNews(unread));
-        ipcRenderer.on("rail:unread", handler);
+        const unsubscribe = hear("rail:unread", railNews)(cb);
         // The foot loads after the rail's page, and main may have told it already.
         if (railUnread !== null) cb(railUnread);
-        return () => ipcRenderer.removeListener("rail:unread", handler);
+        return unsubscribe;
       },
       expand: (on) => ipcRenderer.invoke("rail:expand", on === true),
       onTabs: (cb) => {
-        const handler = (_event, room) => cb(tabsRoomOf(room));
-        ipcRenderer.on("rail:tabs", handler);
+        const unsubscribe = hear("rail:tabs", tabsRoomOf)(cb);
         cb(railTabs);
-        return () => ipcRenderer.removeListener("rail:tabs", handler);
+        return unsubscribe;
       },
       onLook: hearRailLook,
       // The older name, for a rail page of an earlier release: the skin of that look alone.
@@ -413,7 +465,7 @@ const bridge = {
       ipcRenderer.invoke("android-device:input", serial, payload).then(() => undefined),
   },
   meetingAccess: () => ipcRenderer.invoke("perm:meeting"),
-  ...(roomSpeechAvailable() ? {
+  ...((!isLocalPage || desktopRemoteClient) && process.platform === "darwin" && mainConfirms("room-speech:available") ? {
     roomSpeech: {
       ownCloud: true,
       begin: (key, room, thread, direct, meetingId) => navigator.userActivation?.isActive === true
@@ -428,6 +480,7 @@ const bridge = {
       },
     },
   } : {}),
+  speechInput,
   speechStart: (options) => ipcRenderer.invoke("speech:start", options),
   speechStop: () => ipcRenderer.invoke("speech:stop"),
   speechFinish: () => ipcRenderer.invoke("speech:finish"),
@@ -567,15 +620,7 @@ const bridge = {
     setAutomatic: (on) => isLocalPage || navigator.userActivation?.isActive === true
       ? ipcRenderer.invoke("update:set-automatic", on === true) : Promise.reject(new Error("Use the switch to change automatic updates.")),
     seen: () => ipcRenderer.invoke("update:seen"),
-    onState: (cb) => {
-      ipcRenderer
-        .invoke("update:get-state")
-        .then((s) => cb(s))
-        .catch(() => {});
-      const handler = (_event, s) => cb(s);
-      ipcRenderer.on("update:state", handler);
-      return () => ipcRenderer.removeListener("update:state", handler);
-    },
+    onState: hearState("update:state", "update:get-state"),
   },
 
   /** Update all on Settings → Devices: this app's own page only (never REMOTE_SAFE; main checks the sender again). */
@@ -583,12 +628,7 @@ const bridge = {
     survey: (fresh) => ipcRenderer.invoke("update-all:survey", fresh === true),
     start: (ids, withApp, engines) => ipcRenderer.invoke("update-all:start", ids, withApp === true, Array.isArray(engines) ? engines : []),
     retry: (id) => ipcRenderer.invoke("update-all:retry", id),
-    onState: (cb) => {
-      ipcRenderer.invoke("update-all:state").then((view) => cb(view)).catch(() => {});
-      const handler = (_event, view) => cb(view);
-      ipcRenderer.on("update-all:state", handler);
-      return () => ipcRenderer.removeListener("update-all:state", handler);
-    },
+    onState: hearState("update-all:state"),
   },
 
   /** MausBot, the Chrome extension, signing in through this app: this app's own page only (never REMOTE_SAFE; main checks
@@ -607,18 +647,8 @@ const bridge = {
     cancel: () => ipcRenderer.invoke("server-install:cancel"),
     reconnect: (id) => ipcRenderer.invoke("server-install:reconnect", String(id)),
     uninstall: (id, removeData) => ipcRenderer.invoke("server-install:uninstall", String(id), removeData === true),
-    onState: (cb) => {
-      ipcRenderer.invoke("server-install:state").then((view) => cb(view)).catch(() => {});
-      const handler = (_event, view) => cb(view);
-      ipcRenderer.on("server-install:state", handler);
-      return () => ipcRenderer.removeListener("server-install:state", handler);
-    },
-    onTunnels: (cb) => {
-      ipcRenderer.invoke("server-install:tunnels").then((view) => cb(view)).catch(() => {});
-      const handler = (_event, view) => cb(view);
-      ipcRenderer.on("server-install:tunnels", handler);
-      return () => ipcRenderer.removeListener("server-install:tunnels", handler);
-    },
+    onState: hearState("server-install:state"),
+    onTunnels: hearState("server-install:tunnels"),
   },
 
   /** Saved apps as launchers on this computer: this app's own page only (never REMOTE_SAFE; main checks the sender
