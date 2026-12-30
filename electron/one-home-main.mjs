@@ -84,6 +84,8 @@ export function oneHomeCloud(state) {
     machine: machine?.origin ?? null,
     ready: connected && machine?.status === "ready" && Boolean(machine.origin),
     moves: connected && machine?.moves === true,
+    // Single bots, when the person asks: never read by the move of everything (one-home.mjs), its lines or its offers.
+    ...(connected && machine?.botMoves === true ? { botMoves: true } : {}),
     ended: connected && Boolean(machine?.hold),
     paid: connected && state.entitlement?.status === "active" && !trialOn && !teamPlan(state),
     ...(homecoming ? { homecoming: { installationId: homecoming.installationId, name: homecoming.name } } : {}),
@@ -91,6 +93,10 @@ export function oneHomeCloud(state) {
     verified: connected,
   };
 }
+
+/** Whether nobody can say yet what this sign-in has: while the app reads it at its start, signs in, or can't have it checked
+ * now. Never for a person who is signed out or has to sign in again. */
+export const accountUnknown = (state) => !state || ["connecting", "unavailable"].includes(state.status) || (state.status === "signed-out" && state.message === "restoring");
 
 /** Whether a person with this sign-in has no My Cloud yet and may get one: signed out, signed in with no plan (also while
  * they pay for one), or one they bought that is still being set up. False for everyone it would be wrong to offer one: in
@@ -298,7 +304,9 @@ export function installOneHome({ localRequest: anyServer, clean = null, account,
   // The person says which bots go, once, when there is a choice to make.
   const choice = jsonFile(() => join(dirname(journalFile()), "one-home-choice.json"));
   const botsHere = async () => choosable((await local.json("/api/bots?messages=0"))?.bots);
-  const cloudTakesBots = () => { const cloud = oneHomeCloud(account()?.state()); return Boolean(cloud?.origin && cloud.moves && !cloud.ended); };
+  const cloudTakesBots = () => { const cloud = oneHomeCloud(account()?.state()); return Boolean(cloud?.origin && (cloud.moves || cloud.botMoves) && !cloud.ended); };
+  /** Everything may move there: the Admin's word on the one-time move, and no other. */
+  const cloudTakesAll = () => oneHomeCloud(account()?.state())?.moves === true;
   const botMoves = jsonFile(() => join(dirname(journalFile()), "bot-moves.json"));
   botMove = createBotMove({ journal: botMoves, local, send, session: () => moveSession.open(target()), ready: cloudTakesBots, lend, log, onChange: () => send.publish(), installation, t,
     // A move of one bot elsewhere that stopped is over once the bot goes to My Cloud (placeMove, below).
@@ -343,9 +351,9 @@ export function installOneHome({ localRequest: anyServer, clean = null, account,
         ...(more?.cloud && (more.cloud !== "setup" || await sendDeps.sellsCloud?.() !== false) ? [{ key: "cloud", kind: "my-cloud", name: t("cloudSetup.myCloud"), state: more.cloud }] : []), ...places];
     },
     begin: async (botId, key, code) => (await fromHere(botId, key) ? moveBots([botId], code ? { folder: false, code: true } : undefined, code ? { [botId]: code } : {}) : placeMove.begin(botId, key, code)),
-    async code(botId, key, words) {
-      if (!await fromHere(botId, key)) return placeMove.code(botId, key, words);
-      const { goes, lines, said } = await codeOf([botId], words);
+    async code(botId, key, words, moving) {
+      if (!await fromHere(botId, key)) return placeMove.code(botId, key, words, moving);
+      const { goes, lines, said } = await codeOf([botId], words, moving);
       return goes[botId] || lines.length ? { goes: Boolean(goes[botId]), lines, said, ...(goes[botId] ? { folder: goes[botId].folder } : {}) } : null;
     },
     moving(botId) {
@@ -357,6 +365,7 @@ export function installOneHome({ localRequest: anyServer, clean = null, account,
     copies: () => !cloudTakesBots() && copy.state().available,
     letGo: (botId) => { botMove.letGo(botId); placeMove.cancel(botId); },
     refuses: (from, key) => (from === "computer" ? null : placeMove.shut(key)),
+    unknown: (from, key) => [from, key].includes("cloud") && accountUnknown(account()?.state()),
   });
   // The MausBot MCP link follows this computer's bots to My Cloud and back (mcp-link-handover.mjs).
   const link = createLinkHandover({
@@ -511,13 +520,13 @@ export function installOneHome({ localRequest: anyServer, clean = null, account,
   /** The folder, as the step named it, of each bot whose code the step last said goes along, and the lines that said so, by
    * the bot's id. */
   const agreedCode = new Map();
-  async function codeOf(ids, words = t) {
+  async function codeOf(ids, words = t, moving = false) {
     const all = (await local.json("/api/bots?messages=0"))?.bots ?? [];
     const bots = ids.flatMap((id) => { const bot = all.find((entry) => entry?.id === id); return bot ? [{ id, folder: shownFolder(bot.cwd ?? null, homedir()), cwd: bot.cwd ?? null }] : []; });
     const mine = oneHomeCloud(account()?.state());
     const described = mine?.origin && bots.some((bot) => bot.folder) ? await fetchImpl(`${mine.origin}/.well-known/openmausbot/environment`, { cache: "no-store", redirect: "error", credentials: "omit",
       signal: AbortSignal.timeout(10_000), headers: { accept: "application/json" } }).then((said) => (said.ok && !asleepAnswer(said) ? said.json() : null)).catch(() => null) : null;
-    return codeForCloud({ bots, source: { call: (method, route, body) => local.call(method, route, body) }, described, name: t("cloudSetup.myCloud"), stuck: (id) => botMove.codeStuck(id), there: (id) => botMove.codeThere(id), t: words });
+    return codeForCloud({ bots, source: { call: (method, route, body) => local.call(method, route, body) }, described, name: t("cloudSetup.myCloud"), stuck: (id) => botMove.codeStuck(id), there: (id) => botMove.codeThere(id), moving, t: words });
   }
   const askedBots = (ids) => (Array.isArray(ids) ? ids.map(String) : []).filter((id) => /^[\w-]{1,128}$/u.test(id)).slice(0, 500);
   sendDeps.ipcMain.handle("cloud-send:move-changes", localPage("cloud-send:move-changes", async (ids) => {
@@ -576,6 +585,7 @@ export function installOneHome({ localRequest: anyServer, clean = null, account,
   sendDeps.ipcMain.handle("cloud-send:move-bots", onPage("cloud-send:move-bots", (ids, options) => moveBots(ids, options)));
   sendDeps.ipcMain.handle("place-move:ask", localPage("place-move:ask", async (card, key) => { await asks.accept(card, key); return { accepted: true }; }));
   sendDeps.ipcMain.handle("cloud-send:move-everything", onPage("cloud-send:move-everything", () => {
+    if (!cloudTakesAll()) throw new Error(t("native.cloud.keepNoCloud"));
     choice.write({ v: 1, answered: true });
     void botMove.drop().catch((error) => log(`bot move: ${error?.message ?? error}`));
     for (const botId of placeMove.moving()) placeMove.cancel(botId);
@@ -594,8 +604,9 @@ export function installOneHome({ localRequest: anyServer, clean = null, account,
     ...send,
     /** A move of everything that just began stops a bot moving alone, then the page is told as before. */
     publish: () => { placeMove.sweep(); return send.publish(); },
-    /** The switch "Keep this computer's bots on this computer", as Settings shows it, and the person turning it. */
-    keep: { state: keepState, set: (on) => home.keep(on === true) },
+    /** The switch "Keep this computer's bots on this computer", as Settings shows it, the person turning it, and whether
+     * turning it off would move them (`takesAll`). */
+    keep: { state: keepState, set: (on) => home.keep(on === true), takesAll: cloudTakesAll },
     stayed,
     /** Why the account signed in can't be left now: its move, or a bot of its own moving into a team, is under way. */
     holding: () => { const bot = teamMove.view()?.phase; return home.moving() || (bot && !["done", "failed"].includes(bot)) || botMove.moving().length || placeMove.moving().length || asks.moving() ? "moving" : null; },

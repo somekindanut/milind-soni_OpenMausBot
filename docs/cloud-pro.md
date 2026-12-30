@@ -1403,6 +1403,7 @@ start.
 | `OMB_CLOUD_EDGE_ACME_EMAIL` | With `OMB_CLOUD_EDGE_TLS=1`: a fallback CA for when Let's Encrypt refuses a certificate (its rate limits, say). The address of the account ZeroSSL's ACME endpoint gets: Caddy creates that account by itself from the address, with no sign-up or key to set. Let's Encrypt stays first and keeps its own account, and whichever CA issued the certificate stays on the volume. Unset or empty: Let's Encrypt alone. Anything but one plain address stops the home with a message naming the variable. It has no default; the operator sets it. |
 | `OMB_CLOUD_TRUSTED_PROXIES` | Only when the owner's own proxy stands in front: its addresses or ranges (`10.0.0.5`, `10.0.0.0/24`, `private_ranges`), separated by spaces or commas, at most 32. Unset: none. A `/0` range, a host name or anything else stops the home with a message naming the variable. |
 | `OMB_CLOUD_CLIENT_IP_HEADER` | The header those proxies put the client's address in. Default `X-Forwarded-For`; it needs `OMB_CLOUD_TRUSTED_PROXIES`. |
+| `OMB_CLOUD_EDGE_HOST_REWRITTEN` | `1`: the hosting proxy in front replaces `Host` with the machine's private address, so the edge puts `OMB_PUBLIC_URL`'s name back. It needs `OMB_CLOUD_TRUSTED_PROXIES` and does not go with `OMB_CLOUD_EDGE_TLS` or `OMB_CLOUD_TUNNEL_TOKEN`. Unset or `0`: `Host` is taken as it comes. |
 | `OMB_CLOUD_TUNNEL_TOKEN` | For a server with no inbound port: the connector token of the home's own Cloudflare tunnel. `OMB_PUBLIC_URL` is then the tunnel's address. Not with `OMB_CLOUD_EDGE_TLS`. |
 
 **Its own domain (`OMB_CLOUD_EDGE_TLS=1`).** The agent publishes the
@@ -1436,6 +1437,23 @@ gateway lets anything that arrives from it name a client, so do it only when
 no port is published on `[::]` (Docker's proxy sends IPv6 clients from there
 too). Only the named peers are believed, and only the last address they add,
 so a client's own `X-Forwarded-For` or `Cf-Connecting-IP` changes nothing.
+
+**A hosting proxy that rewrites the `Host` header
+(`OMB_CLOUD_EDGE_HOST_REWRITTEN=1`).** The edge answers only for its public
+name, so behind such a proxy every page would be 403 while `/api/health`, which
+also answers by address, says all is well. With the setting, a request gets the
+public name before the edge's host rules when it comes from an address in
+`OMB_CLOUD_TRUSTED_PROXIES`, carries the client address header, and comes
+neither from loopback, nor from an address the machine had at start, nor in on
+loopback, nor from the very address it connected to. Such a local request keeps
+its own `Host` (403 for a wrong one) and is counted as itself whatever client it
+names. One local case is left: a process that connects from an address the
+machine got after its start to another of its own can name a client, which
+changes only whose lockout its failed codes count toward, never who is signed
+in. All this rests on the machine's port being reachable
+only through the proxy: name the proxy's own address if other machines share
+its private network. The proxy's original name is lost, so every name it
+forwards to the home is served as the public one.
 
 **No inbound port: a Cloudflare tunnel.** The same managed tunnel as
 `openmausbot serve --tunnel`, one per server: the control plane's
@@ -2942,6 +2960,13 @@ all arrived, and freezes this computer's copy so nothing runs in two places
 Import & export. [docs/verification/cloud-send.md](verification/cloud-send.md) has the
 tests.
 
+Single bots have a permission of their own, the session's `cloud.botMoves`: with
+it, or with `moves`, **Move to**, the chooser and a bot asked in its chat may take
+a bot from this computer to My Cloud (`electron/one-home-main.mjs`
+`cloudTakesBots`). With `botMoves` alone the move of everything never asks, starts
+or freezes anything. With neither, My Cloud isn't offered for a bot that lives on
+this computer, and one that already lives on My Cloud can still come back.
+
 A bot that lived on My Cloud before and came back left its line there. The move
 holds that line as coming back, brings it up to date, and makes the bot live
 there again once this computer is frozen (`electron/one-home-lines.mjs`); a move
@@ -2975,8 +3000,8 @@ writes down (`move-files/<bot>.ndjson`, `server/move-files-came.ts`). What it
 left with is written down once the check has passed, and only for files that
 stand under their own name in the other place: one kept beside another there is
 not among them. No time or
-date is ever asked. The older one is set aside in `move-back-kept/`, one a second
-pass finds there under the next number. A file changed in the place the bot was
+date is ever asked. The original stays in `move-back-kept/`. Later passes keep edited
+copies under the next number and discard unchanged intermediate copies. A file changed in the place the bot was
 away from, or one from before this was written down, keeps its name, and the one
 that arrives lies beside it as "notes (My Cloud).md". Where one of the two disks
 takes "Notes.md" and "notes.md" for one name, or the two ways to write an

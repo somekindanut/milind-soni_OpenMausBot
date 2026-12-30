@@ -3,7 +3,7 @@
 // why. This computer, My Cloud, a server of the person's own and a computer at home, each a server with main's own wiring
 // (scripts/testing/cloud-send-fixture.ts), and real repositories. Disposable homes; no network.
 import { randomUUID } from "node:crypto";
-import { readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterAll, afterEach, beforeAll, expect, it } from "vitest";
@@ -54,8 +54,7 @@ beforeAll(async () => {
   writeFileSync(`${release}-replies.json`, JSON.stringify({ "you now run on": ON }));
   const engine = `process.env.FAKE_CLAUDE_TOOL_CALLS_FILE = ${JSON.stringify(`${release}-calls.json`)}; process.env.FAKE_CLAUDE_MARKER_REPLIES = ${JSON.stringify(`${release}-replies.json`)}; process.env.FAKE_CLAUDE_MARKERS_LATEST = "1";`;
   fx = await launchCloudSendFixture({ onePasswordToken: `ops_fake-ask-code-${Date.now()}`, env: { ...PLAIN_GIT, OMB_ENVIRONMENT_LABEL: "Work laptop" }, desktopEngine: engine, cloudEngine: engine, ownPlaces: true });
-  fx.account.state = { ...fx.account.state, machine: { status: "ready", origin: fx.cloudBase, moves: true } };
-  await fx.call("one-home:keep-set", "local", true);
+  fx.account.state = { ...fx.account.state, machine: { status: "ready", origin: fx.cloudBase, botMoves: true } };
   server = await fx.addServer("Studio server", { engine });
   home = await fx.addServer("Mac mini", { computer: true, engine });
   const keyOf = async (base: string) => ownPlaceKey(((await (await fetch(`${base}/.well-known/openmausbot/environment`)).json()) as { environmentId: string }).environmentId);
@@ -85,6 +84,33 @@ it("said yes to, the project goes to a server and to My Cloud, though the app is
     await expect.poll(() => wentOn(side, bot), { timeout: 60_000, interval: 100 }).toBe(1);
     await fx.placesKnown();
   }
+}, hostTimeout(600_000));
+
+it("a card that says there wasn't time to check the older commits is agreed to with them: the move, which has longer, finds an .env there and goes on", async () => {
+  try {
+    for (const [name, key, side] of [["Uma", serverKey, server.as], ["Vic", "cloud", fx.onCloud]] as const) {
+      const { bot, src } = await asked(name), unhurried: boolean[] = [];
+      put(src, ".env", "KEY=not-a-real-one\n"); commit(src); rmSync(join(src, ".env")); commit(src);
+      // A step's own look runs out of time; a move's is the real one.
+      fx.interceptLocal = (route, init) => {
+        if (!route.endsWith("/code/look")) return null;
+        const moving = (JSON.parse(String(init?.body)) as { moving?: boolean }).moving === true;
+        // As the card's move starts; the same card is read for a phone too, while it still asks.
+        const file = join(fx.root, "move-asks.json"), asks = (JSON.parse(existsSync(file) ? readFileSync(file, "utf8") : "null") as { asks?: Array<{ botId: string; phase: string }> } | null)?.asks;
+        if (asks?.some((entry) => entry.botId === bot.id && entry.phase === "start")) unhurried.push(moving);
+        return moving ? null : Response.json({ v: 1, goes: true, name: name.toLowerCase(), branch: "main", files: 1, bytes: 1, unchecked: true });
+      };
+      const said = await shown(bot, key);
+      expect(said!.lines, name).toEqual([goes(src), `Older commits in ${named(src)} go along too. There wasn't time to check them for .env files.`]);
+      await yes(bot, key, said);
+      writeFileSync(release, "");
+      await expect.poll(async () => { const now = (await card(fx.local, bot))?.moveAsk; return now?.error ?? now?.state; }, { timeout: 180_000, interval: 100 }).toBe("moved");
+      expect(unhurried.length && unhurried.every(Boolean), `${name}: every look as it starts`).toBe(true);
+      expect(state((await botOn(side, bot.id))!.cwd!).head, name).toBe(state(src).head);
+      fx.interceptLocal = null;
+      await fx.placesKnown();
+    }
+  } finally { fx.interceptLocal = null; }
 }, hostTimeout(600_000));
 
 it("promised, and unable to go by the time the bot is done: nothing moves, and the card says why; asked again, it goes without", async () => {
