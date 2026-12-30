@@ -91,7 +91,7 @@ export interface TaskRecord extends Omit<WireTask, TaskWireDerivedKeys> {
   /** Absent (legacy) may be a person's choice: only an "auto" pin yields to a Works on change. */
   surfaceSource?: "user" | "auto";
   /** Epoch ms a person last wrote here: never a teammate, routine, webhook, the bot itself or a Slack relay. */
-  askedAt?: number; replacementApplied?: ModelSelection;
+  askedAt?: number; replacementApplied?: ModelSelection; /** The one model this conversation may run on, bound when it was created; a turn that would run on another is refused rather than moved to it. */ strictModel?: { instanceId: string; model: string };
   botApiRoot?: { messageId: string; id: string; verifiedReply?: string; failed?: true; previous?: Array<{ messageId: string; id: string; verifiedReply?: string; failed?: true }> };
 }
 
@@ -102,7 +102,7 @@ const ASK_NOW = { approvalMode: "ask" as const, autoApprove: false, alwaysAllow:
 const TASK_PATCH_FIELDS = [
   "title", "titleMode", "projectId", "modelSelection", "approvalMode", "autoApprove", "alwaysAllow",
   "unread", "heldUnread", "lastReadMessageId", "rewound", "archivedAt", "pinned", "pinnedMessageId", "resumeCursors", "lastInstanceId", "cwd",
-  "routineRunId", "surface", "surfaceSource", "snoozedUntil", "link", "linkAuto", "appliedCompactionId", "contextFloor", "lastContextModel", "incidentRetryFor", "usage", "setupRequest", "botApi", "botApiAsOwner", "botApiRoot", "botApiPlatform", "outside", "quiet",
+  "routineRunId", "surface", "surfaceSource", "snoozedUntil", "link", "linkAuto", "appliedCompactionId", "contextFloor", "lastContextModel", "incidentRetryFor", "usage", "setupRequest", "botApi", "botApiAsOwner", "botApiRoot", "botApiPlatform", "outside", "quiet", "strictModel",
 ] as const satisfies readonly (keyof TaskRecord)[];
 export type TaskPatch = Partial<Pick<TaskRecord, typeof TASK_PATCH_FIELDS[number] | "archiveReadId">>;
 
