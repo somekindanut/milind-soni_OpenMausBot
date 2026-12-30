@@ -49,8 +49,10 @@ function capture(root: Assignment, host: Host) {
       rows.at(-1)?.turnId !== reply.turnId || reply.requestMessageId !== source.id) return;
   const scope = digest([root.id, root.level, root.assignee, snapshot.scope, source.id, source.text]);
   const key = (count = rows.length) => digest([scope, rows.slice(0, count).map(row => [row.id, row.turnId, row.text, row.tool])]);
-  const receipt = toolResult(rows.findLast(row => row.tool?.itemId)?.tool?.output);
-  return { key, source, rows, receipt, turn: reply.turnId, request: source.text, previous: reply.text };
+  const tool = rows.findLast(row => row.tool?.itemId)?.tool;
+  const receipt = toolResult(tool?.output);
+  const failed = tool?.ok === false || receipt === "failed";
+  return { key, source, rows, receipt, failed, turn: reply.turnId, request: source.text, previous: reply.text };
 }
 
 export function createReplyCheck(host: Host) {
@@ -62,7 +64,7 @@ export function createReplyCheck(host: Host) {
     if (!signal && !root.evidence?.toolCalls && !missing) return;
     const context = capture(root, host);
     if (!context?.source.requestPending || context.previous.trim() !== answer.trim() || stop.test(context.request)) return;
-    const reason = context.receipt === "failed" ? "tool" : signal;
+    const reason = context.failed ? "tool" : signal;
     if (context.receipt === "blocked" || context.receipt === "pending" ||
         context.rows.some(row => row.tool?.itemId && toolResult(row.tool.output) === "uncertain")) {
       return stalled("Check the previous outcome or required input before continuing.");
@@ -107,7 +109,7 @@ export function createReplyCheck(host: Host) {
           (result && (next.turn === context.turn || next.previous.trim() !== result.text.trim() ||
             reasonFor(next.previous) || blocked.test(next.previous)))) return stalled("The continuation made no verified progress.");
       const rows = result ? next.rows.slice(context.rows.length) : next.rows;
-      if (context.receipt === "failed" && (!result || !rows.some(row => row.turnId === next.turn && row.tool?.itemId && row.tool.ok))) return stalled("Missing a new tool result.");
+      if (context.failed && (!result || !rows.some(row => row.turnId === next.turn && row.tool?.itemId && row.tool.ok))) return stalled("Missing a new tool result.");
       const key = next.key();
       if (!await verifyReply(context.request, context.previous, rows, result, text) || current()?.key() !== key ||
           !trackedRequestCompletion([next.source, ...next.rows], new Set(), { messageId: next.source.id, turnId: next.turn }) ||

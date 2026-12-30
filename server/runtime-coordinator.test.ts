@@ -217,6 +217,20 @@ describe("checking an unfinished direct reply", () => {
     runtime.close();
   });
 
+  it.each(["DONE", "CONTINUE"])("requires fresh evidence after a failed tool with a truncated preview (%s)", async decision => {
+    const { runtime, host, end, path, source, write } = setup();
+    path.push({ id: "lookup", turnId: "first", requestMessageId: source.id, role: "bot", kind: "activity", at: 2,
+      tool: { name: "lookup", itemId: "call", ok: false, output: '{"output":"error\n[… preview shortened]' } });
+    write.mockResolvedValueOnce(decision);
+    end("The lookup finished.", { toolCalls: 1, okToolCalls: 0 });
+    runtime.tick();
+    await flush();
+    expect(runtime.node("root")?.status).toBe("failed");
+    expect(source.requestPending).toBe(true);
+    expect(host.runs).toHaveLength(decision === "DONE" ? 0 : 1);
+    runtime.close();
+  });
+
   it.each(["fresh", "unverified", "failed", "pending", "accepted", "unknown", "sending", "send-unknown", "done", "permission_denied", "missing_data"])("checks a tool that exited successfully but reported failure (%s)", async scenario => {
     const { runtime, host, end, path, source, write } = setup();
     const record = (turnId: string, output: string) => path.push({ id: turnId, turnId, requestMessageId: source.id,

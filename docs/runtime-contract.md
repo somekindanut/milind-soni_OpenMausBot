@@ -53,7 +53,7 @@ queued ──admit──> running ──turn ends──> completed | failed | ca
 
 On a local, single-user server, `OMB_FINISH_REQUESTS` opts in a comma-separated list of Codex bot IDs. The default is off.
 After a successful chat turn and any hand-offs, a failed tool or words suggesting an error, a progress update or an unresolved diagnosis can trigger one continuation on the same assignment.
-An explicit failure in the last tool's JSON result, including Codex command output with exit code zero, needs fresh tool evidence. A model verdict alone cannot clear it.
+If the last tool failed or its JSON result reports failure, the continuation needs a fresh successful tool result. This holds even when the preview is truncated or a command exits with code zero. A model verdict alone cannot clear the failure.
 A final `pending` or `accepted` tool receipt leaves the request unresolved without a retry. If submission alone completes the task, the tool should confirm that specific result with `status: completed` and `verified: true`.
 The host rechecks the original message, terminal turn, permissions and thread. A configured decision provider (including Jev or a custom Decisions endpoint) sees only the trigger category and two flags for a transient error and a short reply.
 A confident decision can schedule a single 15-second wait or continue a brief progress report or diagnosis. Ambiguous or unavailable decisions go to the thread's model without tools.
