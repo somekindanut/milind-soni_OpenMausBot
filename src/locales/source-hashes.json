@@ -5617,7 +5617,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -5625,7 +5625,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "hostedMcp.partner": "29035e784f9305c0eb62aa33662b296306f6a77bedaca7c67f2e3432dd43ace2",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
@@ -6687,7 +6687,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "es": {
       "grokMove.connector.title": "af5ed108322636c217826664e1240a8e3d05c32a6be19d3ca7206493f6412217",
@@ -14355,7 +14356,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -14363,7 +14364,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
       "botPanel.jobs.prompt": "3901ea0f942b7e3cf3b86e0decea2a135e474450e732676d2abda53fa4fac4d0",
@@ -15188,7 +15189,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "fr": {
       "grokMove.connector.title": "af5ed108322636c217826664e1240a8e3d05c32a6be19d3ca7206493f6412217",
@@ -20277,7 +20279,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -20285,7 +20287,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "hostedMcp.partner": "29035e784f9305c0eb62aa33662b296306f6a77bedaca7c67f2e3432dd43ace2",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
@@ -21243,7 +21245,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "hi": {
       "grokMove.connector.title": "af5ed108322636c217826664e1240a8e3d05c32a6be19d3ca7206493f6412217",
@@ -26190,7 +26193,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -26198,7 +26201,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "hostedMcp.partner": "29035e784f9305c0eb62aa33662b296306f6a77bedaca7c67f2e3432dd43ace2",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
@@ -27158,7 +27161,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "ja": {
       "connectedWorkspaces.localTitle": "7d6deafeab011d734c3fdd1bfd6f69544fbb746a004019269bdb48544b01164b",
@@ -40816,7 +40820,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -40824,7 +40828,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
       "botPanel.jobs.prompt": "3901ea0f942b7e3cf3b86e0decea2a135e474450e732676d2abda53fa4fac4d0",
@@ -41434,7 +41438,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "pt-br": {
       "chat.draftBlock.title": "ebf12ef47cf575b3ba9a3cc019c5310146fdac88f6d1be6618d6e91158c2f174",
@@ -55771,7 +55776,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -55779,7 +55784,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
       "botPanel.jobs.prompt": "3901ea0f942b7e3cf3b86e0decea2a135e474450e732676d2abda53fa4fac4d0",
@@ -56619,7 +56624,8 @@
       "mcpAccess.add.note": "4355981d7e7a6d0a8ca6768067e2636340c10ab2aa766cf945c6e2ec46bedc90",
       "hostedMcp.accessConnectFirst": "d94abf1a687e078083daf210721210d3a2e93fa58e04fa6fb981abc73b8863a8",
       "botAccess.mcpSelectedOnly": "74327017410aa02672dcd6c42e3e7cb6f1939130b6a3529aacb0c2cfd53ff7f9",
-      "botAccess.mcpUseAllSelected": "b6b0ef79764f7af4c602992a3908f702fab46887d3f9310fc4444f5a20a0ba4c"
+      "botAccess.mcpUseAllSelected": "b6b0ef79764f7af4c602992a3908f702fab46887d3f9310fc4444f5a20a0ba4c",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "zh": {
       "chat.draftBlock.title": "ebf12ef47cf575b3ba9a3cc019c5310146fdac88f6d1be6618d6e91158c2f174",
@@ -69797,7 +69803,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -69805,7 +69811,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
       "botPanel.jobs.prompt": "3901ea0f942b7e3cf3b86e0decea2a135e474450e732676d2abda53fa4fac4d0",
@@ -70785,7 +70791,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "zh-tw": {
       "chat.draftBlock.title": "ebf12ef47cf575b3ba9a3cc019c5310146fdac88f6d1be6618d6e91158c2f174",
@@ -85229,7 +85236,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -85237,7 +85244,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
       "botPanel.jobs.prompt": "3901ea0f942b7e3cf3b86e0decea2a135e474450e732676d2abda53fa4fac4d0",
@@ -85838,7 +85845,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "uk": {
       "grokMove.connector.title": "af5ed108322636c217826664e1240a8e3d05c32a6be19d3ca7206493f6412217",
@@ -91198,7 +91206,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -91206,7 +91214,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "hostedMcp.partner": "29035e784f9305c0eb62aa33662b296306f6a77bedaca7c67f2e3432dd43ace2",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
@@ -92141,7 +92149,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "vi": {
       "grokMove.connector.title": "af5ed108322636c217826664e1240a8e3d05c32a6be19d3ca7206493f6412217",
@@ -99482,7 +99491,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -99490,7 +99499,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
       "botPanel.jobs.prompt": "3901ea0f942b7e3cf3b86e0decea2a135e474450e732676d2abda53fa4fac4d0",
@@ -100301,7 +100310,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "tr": {
       "grokMove.connector.title": "af5ed108322636c217826664e1240a8e3d05c32a6be19d3ca7206493f6412217",
@@ -114343,7 +114353,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -114351,7 +114361,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
       "botPanel.jobs.prompt": "3901ea0f942b7e3cf3b86e0decea2a135e474450e732676d2abda53fa4fac4d0",
@@ -114959,7 +114969,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "pl": {
       "grokMove.connector.title": "af5ed108322636c217826664e1240a8e3d05c32a6be19d3ca7206493f6412217",
@@ -123312,7 +123323,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -123320,7 +123331,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
       "botPanel.jobs.prompt": "3901ea0f942b7e3cf3b86e0decea2a135e474450e732676d2abda53fa4fac4d0",
@@ -124095,7 +124106,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "ru": {
       "grokMove.connector.title": "af5ed108322636c217826664e1240a8e3d05c32a6be19d3ca7206493f6412217",
@@ -132499,7 +132511,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -132507,7 +132519,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
       "botPanel.jobs.prompt": "3901ea0f942b7e3cf3b86e0decea2a135e474450e732676d2abda53fa4fac4d0",
@@ -133281,7 +133293,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "it": {
       "chat.draftBlock.title": "ebf12ef47cf575b3ba9a3cc019c5310146fdac88f6d1be6618d6e91158c2f174",
@@ -147117,7 +147130,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -147125,7 +147138,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
       "botPanel.jobs.prompt": "3901ea0f942b7e3cf3b86e0decea2a135e474450e732676d2abda53fa4fac4d0",
@@ -147733,7 +147746,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "ko": {
       "grokMove.connector.title": "af5ed108322636c217826664e1240a8e3d05c32a6be19d3ca7206493f6412217",
@@ -156604,7 +156618,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -156612,7 +156626,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
       "botPanel.jobs.prompt": "3901ea0f942b7e3cf3b86e0decea2a135e474450e732676d2abda53fa4fac4d0",
@@ -163389,7 +163403,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "th": {
       "chat.draftBlock.title": "ebf12ef47cf575b3ba9a3cc019c5310146fdac88f6d1be6618d6e91158c2f174",
@@ -176580,7 +176595,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -176588,7 +176603,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
       "botPanel.jobs.prompt": "3901ea0f942b7e3cf3b86e0decea2a135e474450e732676d2abda53fa4fac4d0",
@@ -177213,7 +177228,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "fa": {
       "connectedWorkspaces.localTitle": "7d6deafeab011d734c3fdd1bfd6f69544fbb746a004019269bdb48544b01164b",
@@ -180046,7 +180062,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -180054,7 +180070,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
       "botPanel.jobs.prompt": "3901ea0f942b7e3cf3b86e0decea2a135e474450e732676d2abda53fa4fac4d0",
@@ -181172,7 +181188,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "id": {
       "connectedWorkspaces.localTitle": "7d6deafeab011d734c3fdd1bfd6f69544fbb746a004019269bdb48544b01164b",
@@ -195625,7 +195642,7 @@
       "approval.action.allowTurn": "02b51a2b046a386c1722f760683db075cd30f77e91d54449a6413d6a8c40ae21",
       "approval.action.allowTurnHint": "921cc8d4cf2b7008d322a8ea6663590d74f616b428604092d9b02b2ba2329198",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.needsKey": "cbc361ef1beed866f84dbac241593d129dbac146df80a61bd258d4f163924ca4",
       "settings.externalMemory.hindsight.on": "d529142e2553b38b0155a8d19f4dda58136199a768f05aadf8d3f2a05a765f0a",
@@ -195633,7 +195650,7 @@
       "keys.hindsight.label": "9702935e9ea7dda032dabf559199de6bd490c54ab355e1fae55c0ba9749cb76d",
       "keys.purpose.hindsight": "652091cd0f3d89c16399bbb9aedb86c55e0d2f444a43236546afc489e259ccc2",
       "hindsightOffer.title": "3ca18a6258de990995c53425e9bdb1a2d39a498380dc081895d79701be1868a7",
-      "hindsightOffer.body": "dc35369e74ba2b7d167cd7c7a34d3f61a3f0cdb64e2d3ddf0fd190cd5438694e",
+      "hindsightOffer.body": "913391839a1836a76ac7483d28609cbf73f9c4556936573c10895ccdbfbcfa22",
       "hindsightOffer.setUp": "4da10f1fbb17cac25e9e78536d4104cb4b2fbbc436dbc37dee5450f22c2accda",
       "botPanel.jobs.title": "2c492928ba31eafec54807238f92c34d6de948113feb764f31ee2d2fdcf3a515",
       "botPanel.jobs.prompt": "3901ea0f942b7e3cf3b86e0decea2a135e474450e732676d2abda53fa4fac4d0",
@@ -196438,7 +196455,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "nl": {
       "connectedWorkspaces.localTitle": "7d6deafeab011d734c3fdd1bfd6f69544fbb746a004019269bdb48544b01164b",
@@ -210175,7 +210193,7 @@
       "room.thread.closedBy": "7bf48be497dd9e969da16b8530b7176c21a8738d7653ef965f516da79e51928e",
       "settings.features.error": "2610cc2e3f901d171a740d9d9b5a897d8437d42e6f5ecf7dd71a57b4e4c63b27",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "skillBurger.pill.cooking": "3f8b7ba48fd99bb6da65b30b083820544beabe154f83e0cd568e983d3f4999d3",
       "skillBurger.pill.add": "001f7f21345fb33ce7f1dbfb8d7e945a1be96dd996a9be2dff3dab4accec2eed",
@@ -211554,7 +211572,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     },
     "ar": {
       "connectedWorkspaces.localTitle": "7d6deafeab011d734c3fdd1bfd6f69544fbb746a004019269bdb48544b01164b",
@@ -225303,7 +225322,7 @@
       "room.thread.closedBy": "7bf48be497dd9e969da16b8530b7176c21a8738d7653ef965f516da79e51928e",
       "settings.features.error": "2610cc2e3f901d171a740d9d9b5a897d8437d42e6f5ecf7dd71a57b4e4c63b27",
       "settings.externalMemory.group": "1b59b48370ffc4d01c88533d6ff7e3e5c46cfc445c37027e5949081e4acf4bf1",
-      "settings.externalMemory.hindsight.line": "b1be97c991f18a7c12b0328af1ba461e8ef4be669906e73b11fb53b88d97a492",
+      "settings.externalMemory.hindsight.line": "e1ddfa1b08e7e2dd5ab244a9100e5c13c9a45559ca3a5e347842e6022e95986f",
       "settings.externalMemory.hindsight.switch": "edda831661b997cae0cccb84c381dbc793021e58140de991bd1deb5d3ebab4aa",
       "settings.externalMemory.hindsight.replace": "2f99ba97b4dfda6346c1a86062fe3cc2d7bcbe8d8fd70e6d7edb21f3dcff4add",
       "settings.externalMemory.hindsight.replaceHint": "99cdbe98e0183d416f191d4d89ee3b7c3f4458e364a89d43bb683d3116e7b321",
@@ -226670,7 +226689,8 @@
       "automations.canvas.state.skipped": "12698ce1ea5cd4ab13ff4b7e6b1239908c41a4b2dfa0c2661cfb53fc2aa71bd0",
       "activity.tool.team.handoff": "f89e2d72da00888b27c938fff1eff1d138fd49fb664d0269527a69e746ced479",
       "settings.features.automationCanvas": "1036ae3c81c2928c83edc784125527917d360173e5bd5579ce222ecf42200902",
-      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6"
+      "settings.features.automationCanvasLine": "96c4b9c71d8921945aa0b86688c87717cb48d6c339fdf1a66c292da5383b80a6",
+      "settings.externalMemory.hindsight.allChatsHint": "26998d8a5dc675bb817c08b2df967a155e210cdeb7a2714bbc73d5b53d9a92b0"
     }
   }
 }
