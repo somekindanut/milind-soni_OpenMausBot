@@ -63,7 +63,8 @@ export function createReplyCheck(host: Host) {
     const context = capture(root, host);
     if (!context?.source.requestPending || context.previous.trim() !== answer.trim() || stop.test(context.request)) return;
     const reason = context.receipt === "failed" ? "tool" : signal;
-    if (context.receipt === "blocked" || context.rows.some(row => row.tool?.itemId && toolResult(row.tool.output) === "uncertain")) {
+    if (context.receipt === "blocked" || context.receipt === "pending" ||
+        context.rows.some(row => row.tool?.itemId && toolResult(row.tool.output) === "uncertain")) {
       return stalled("Check the previous outcome or required input before continuing.");
     }
     if (!reason && !missing) return;

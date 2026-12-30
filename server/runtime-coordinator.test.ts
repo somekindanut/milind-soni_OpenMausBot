@@ -203,7 +203,21 @@ describe("checking an unfinished direct reply", () => {
     expect(verdict).toBe("BLOCKED");
   });
 
-  it.each(["fresh", "unverified", "failed", "pending", "unknown", "sending", "send-unknown", "done", "permission_denied", "missing_data"])("checks a tool that exited successfully but reported failure (%s)", async scenario => {
+  it.each([{ status: "pending" }, { status: "accepted" }, { status: "pending", verified: false }])("holds a first-turn receipt %j without a decision or replay", async output => {
+    const { runtime, host, end, path, source, write } = setup();
+    path.push({ id: "lookup", turnId: "first", requestMessageId: source.id, role: "bot", kind: "activity", at: 2,
+      tool: { name: "lookup", itemId: "call", ok: true, output: JSON.stringify({ exitCode: 0, output }) } });
+    end("The lookup finished.", { toolCalls: 1, okToolCalls: 1 });
+    runtime.tick();
+    await flush();
+    expect(runtime.node("root")).toMatchObject({ status: "failed", executions: 1 });
+    expect(source.requestPending).toBe(true);
+    expect(write).not.toHaveBeenCalled();
+    expect(host.runs).toHaveLength(0);
+    runtime.close();
+  });
+
+  it.each(["fresh", "unverified", "failed", "pending", "accepted", "unknown", "sending", "send-unknown", "done", "permission_denied", "missing_data"])("checks a tool that exited successfully but reported failure (%s)", async scenario => {
     const { runtime, host, end, path, source, write } = setup();
     const record = (turnId: string, output: string) => path.push({ id: turnId, turnId, requestMessageId: source.id,
       role: "bot", kind: "activity", at: 2, tool: { name: "lookup", itemId: turnId, ok: true, output } });
@@ -213,7 +227,8 @@ describe("checking an unfinished direct reply", () => {
     if (scenario === "done") write.mockResolvedValueOnce("DONE");
     host.script = () => {
       const answer = { ...path.at(-1)!, at: 3, id: "answer", turnId: "second", text: "79" };
-      if (scenario !== "unverified") record("second", JSON.stringify(scenario === "fresh" ? 79 : scenario === "pending" ? { status: "pending" } : failure));
+      if (scenario !== "unverified") record("second", JSON.stringify(scenario === "fresh" ? 79 :
+        scenario === "pending" || scenario === "accepted" ? { status: scenario } : failure));
       path.push(answer);
       return { ok: true, text: answer.text, evidence: { toolCalls: scenario === "unverified" ? 0 : 1 } };
     };

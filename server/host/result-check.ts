@@ -8,12 +8,12 @@ export function toolResult(output?: string) {
     const result = "exitCode" in envelope ? envelope.output : envelope;
     if (["sending", "unknown", "send-unknown", "delivery_unknown", "awaiting-result"].includes(result?.status)) return "uncertain";
     if ([result?.status, result?.failure_code].some(code => ["blocked", "missing_input", "missing_data", "permission_denied"].includes(code))) return "blocked";
+    if (["pending", "accepted"].includes(result?.status)) return "pending";
     if (envelope.isError || envelope.ok === false || envelope.error || envelope.failure_code || ("exitCode" in envelope && envelope.exitCode !== 0) ||
         result?.ok === false || result?.failure_code || result?.error || result?.verified === false ||
         ["failed", "source_unavailable"].includes(result?.status)) return "failed";
     if (result?.verified === true && ["completed", "no_change"].includes(result.status) &&
         !output.includes("omitted]")) return "verified";
-    if (["pending", "accepted"].includes(result?.status)) return "pending";
   } catch { return; }
 }
 
