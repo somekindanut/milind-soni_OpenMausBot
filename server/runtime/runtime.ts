@@ -141,9 +141,9 @@ export class Runtime {
         } else if (outward) {
           this.store.update(n, { kind: "restart_reconciled", at: now, detail: outward.detail });
           this.settle(n, "failed", "interrupted", outward.message);
-        } else if (n.restart === "rerun") {
-          this.store.update(n, { kind: "restart_reconciled", at: now, detail: "failed: cut twice" });
-          this.settle(n, "failed", "interrupted", CUT_TWICE);
+        } else if (n.restart === "rerun" || n.evidence?.replyCheck) {
+          this.store.update(n, { kind: "restart_reconciled", at: now, detail: n.evidence?.replyCheck ? "failed: interrupted reply check" : "failed: cut twice" });
+          this.settle(n, "failed", "interrupted", n.evidence?.replyCheck ? "The answer check was interrupted. No work was repeated." : CUT_TWICE);
         } else if ((stop = this.safe("restartCut", () => this.restartCut?.(n.assignee.destination.threadId, n.startedAt)) ?? null) !== null) {
           this.store.update(n, { kind: "restart_reconciled", at: now, detail: "failed: froze for want of memory" });
           this.settle(n, "failed", "interrupted", stop);
@@ -623,6 +623,11 @@ export class Runtime {
       });
       this.touch(n, ...root && root.id !== n.id ? [root] : []);
       return;
+    }
+    if (result.kind === "completed" && !n.parentId && !n.evidence?.replyCheck && this.runner.checkReply) {
+      const check = this.safe("checkReply", () => this.runner.checkReply?.(n, result.text));
+      if (this.lastThrew) return this.settle(n, "failed", "stalled", "Could not check the original request.");
+      if (check) return this.settleTurn(n, check, live);
     }
     const ownTurn = !n.parentId;
     const fault = result.kind === "failed" && result.failure ? hostFaultOf(result.failure.text, result.failure.stopReason) : null;

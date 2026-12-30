@@ -49,6 +49,27 @@ queued ──admit──> running ──turn ends──> completed | failed | ca
 - **Stop awaiting** (the person stops the requester's conversation, a bot's thread or a room thread): children that never started are cancelled; running children keep their process and still report; the requester's node is cancelled and nothing resumes it. Stop in a room is this for the room thread, then the room's remaining rows are cancelled.
 - **A goal run routes its own steps.** A room goal step's node (`goalRunId`) ends plainly however its turn ended: the run reassigns around a member that could not get its seat, and a step that left a card open ends; the runtime never runs a step a second time, and after a restart a step's rerun is refused (the run ended with the restart), silently.
 
+### Unfinished direct replies
+
+On a local, single-user server, `OMB_FINISH_REQUESTS` opts in a comma-separated list of Codex bot IDs. The default is off.
+After a successful chat turn and any hand-offs, a failed tool or words suggesting an error, a progress update or an unresolved diagnosis can trigger one continuation on the same assignment.
+If the last tool failed or its JSON result reports failure, the continuation needs a fresh successful tool result. This holds even when the preview is truncated or a command exits with code zero. A model verdict alone cannot clear the failure.
+A final `pending` or `accepted` tool receipt leaves the request unresolved without a retry. If submission alone completes the task, the tool should confirm that specific result with `status: completed` and `verified: true`.
+The host rechecks the original message, terminal turn, permissions and thread. A configured decision provider (including Jev or a custom Decisions endpoint) sees only the trigger category and two flags for a transient error and a short reply.
+A confident decision can schedule a single 15-second wait or continue a brief progress report or diagnosis. Ambiguous or unavailable decisions go to the thread's model without tools.
+Codex can take one more turn in the same conversation with read-only sandboxing, approvals disabled, and no MCP, web search or image tools. Narrower native tool scopes are excluded.
+The host checks the saved turn and tool results and asks the thread's model to audit the answer before settling. Both replies may already be visible.
+This heuristic can miss a stall or misjudge an answer. Requests involving uncertain effects or missing input stay unresolved. External delivery is outside this check.
+An inconclusive check ends `failed/stalled`. After restart a queued check can start, but a dispatched check needs a matching settled receipt or ends interrupted.
+Both phases are stored as `running` with `restart=rerun` so an older reader stops safely. The continuation distinguishes a queued check on a new reader.
+
+### Scheduled result checks
+
+Add `routine:<routine-id>=<tool-name>` to `OMB_FINISH_REQUESTS` to require a result for one scheduled bot routine, independently of chat checks.
+Configure the routine to finish with a trusted verifier that checks the current work against the destination. Match its exact saved tool name and return `{"status":"completed","verified":true}` or `{"status":"no_change","verified":true}`.
+After hand-offs, the host checks the last tool activity in the final turn. It reads a small JSON object directly or inside Codex's successful command output. It trusts the configured tool and cannot independently prove delivery or who read a message.
+Missing or conflicting evidence fails the run without replaying it. The next scheduled occurrence is independent. Manual runs, webhooks and rooms are unchanged.
+
 ## 3. One level rule
 
 `level = max(own, inherited)` in the order `ask < edits < auto < full`. `custom` never travels.

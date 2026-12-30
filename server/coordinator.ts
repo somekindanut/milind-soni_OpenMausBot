@@ -86,6 +86,8 @@ export interface HandoffView {
   independent?: true;
   reviewDeferred?: true;
   hasPendingAmendments?: true;
+  checkingReply?: true;
+  routineRunId?: string;
   continuation?: { note: string; handoffPath?: string; count: number };
   goalRunId?: string;
   /** The original message of a direct person request, assigned by the host. */
@@ -163,6 +165,7 @@ export interface LiveHandoffEdge {
 
 /** Every method may throw; the runtime logs a throw and reads it as "not now". */
 export interface CoordinatorHost {
+  replyCheck?: import("./host/reply-check.ts").ReplyCheck;
   /** Recheck addresses and route permission immediately before every dispatch. */
   validate(node: HandoffView, parent?: HandoffView): string | undefined;
   busy(node: HandoffView): boolean;

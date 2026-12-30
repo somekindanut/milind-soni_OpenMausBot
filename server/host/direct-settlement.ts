@@ -1,9 +1,18 @@
 import type { Coordinator, HandoffView, HostTurnResult } from "../coordinator.ts";
 
-import type { Message } from "../store.ts";
+import type { RoutineRun } from "../routines.ts";
+import type { Message, Store } from "../store.ts";
 import { noRecordedWork, turnEvidence } from "../turn-outcome.ts";
 
 type Settler<T> = { nodeId: string; botApi?: "owner" | "outside"; settle: (result: T) => void };
+
+export function turnRows(store: Pick<Store, "activePath" | "group">, node: HandoffView): Message[] {
+  const since = node.startedAt ?? node.createdAt;
+  const rows = store.activePath(node.threadId).filter((message) => message.at >= since);
+  if (!node.groupId) return rows;
+  const dm = store.group(node.groupId)?.dm === true;
+  return rows.filter((message) => message.from ? message.from.botId === node.botId : dm);
+}
 
 export function settleDirectRoot<T extends HostTurnResult>(
   generation: string,
@@ -30,6 +39,7 @@ type ResultDeps = {
   rows: (node: HandoffView) => Message[]; cards: (node: HandoffView) => Array<{ id: string; waits: string }>;
   stopCards: (threadId: string, ids: ReadonlySet<string>) => void; verified: (botId: string, threadId: string) => void;
   computerFreeNote: string;
+  routine?: { check(run: RoutineRun, turnId?: string): string | undefined; run(id: string): RoutineRun | undefined; pending(thread: string): boolean };
 };
 
 /** Prepare the result of a direct coordination turn, including its parked cards and computer seat. */
@@ -49,7 +59,15 @@ export function prepareHostTurnResult(node: HandoffView | undefined, generation:
     const { okToolCalls: _unknown, ...evidence } = result.evidence ?? {};
     return { ...result, evidence, cap: { note: d.computerFreeNote } };
   }
-  if (result.cap || result.stalled || !cards.length) return result;
+  if (result.cap || result.stalled) return result;
+  if (!cards.length) {
+    if (d.routine && result.ok && node.routineRunId && !node.parentId && !node.groupId && !d.routine.pending(node.threadId)) {
+      const run = d.routine.run(node.routineRunId);
+      const problem = run && run.threadId === node.threadId && d.routine.check(run, result.turnId);
+      if (problem) return { ...result, ok: false, stalled: true, text: problem };
+    }
+    return result;
+  }
   d.parkedNodesToReconcile.add(node.id);
   return { ...result, cards: { question: `Waiting on the person: ${cards.map(card => card.waits).join("; ")}`, ids: cards.map(card => card.id) } };
 }
